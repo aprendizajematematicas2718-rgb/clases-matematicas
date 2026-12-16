@@ -483,8 +483,7 @@ body.nav-open { overflow: hidden; }
 .hero-stat { width: 128px; top: 58%; right: 3%; }
 
 @media (max-width: 760px) {
-  .hero-shape-a, .hero-shape-b, .hero-shape-d, .hero-stat { opacity: 0.55; transform: scale(0.7); }
-  .hero-shape-e { display: none; }
+  .hero-shape-a, .hero-shape-b, .hero-shape-c, .hero-shape-d, .hero-shape-e, .hero-stat { display: none; }
 }
 
 /* --- figuras "formándose": el trazo se dibuja y se retira en bucle --- */
@@ -1002,11 +1001,88 @@ body.nav-open { overflow: hidden; }
   justify-content: center;
   cursor: pointer;
 }
+.algebra-tile.is-selected {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.16), 0 4px 6px rgba(15, 23, 42, 0.12);
+}
+.tile-marquee {
+  position: absolute;
+  border: 1.5px dashed var(--blue);
+  background: rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+  z-index: 20;
+}
+.tile-select-hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* ---------- Álgebra visual: representar un polinomio ---------- */
+.poly-tool { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hairline); }
+.poly-tool-label { font-weight: 700; font-size: 0.92rem; margin: 0 0 10px; }
+.poly-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.poly-input {
+  flex: 1 1 220px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+}
+.poly-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.poly-btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.poly-btn:hover { transform: translateY(-1px); }
+.poly-error { margin: 10px 0 0; font-size: 0.85rem; color: var(--red); display: none; }
+.poly-error.is-visible { display: block; }
+.poly-result { margin-top: 18px; display: none; }
+.poly-result.is-visible { display: block; }
+.poly-graph {
+  width: 100%; height: 170px;
+  display: block;
+  border-radius: 14px;
+  background: #FAFAF9;
+  border: 1px solid var(--hairline);
+}
+.poly-info { margin: 12px 0 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.7; }
+.poly-info strong { color: var(--ink); }
+.poly-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+
+/* ================================================================
+   QUIÉN ENSEÑA — presentación personal breve, sin foto
+   ================================================================ */
+.intro-person { padding: 64px 0 0; }
+.intro-person-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  max-width: 760px;
+  border-left: 3px solid var(--blue);
+  padding-left: 24px;
+}
+.intro-person-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+.intro-person-text strong { color: var(--blue); }
 
 /* ================================================================
    TRAYECTORIA
    ================================================================ */
-.trajectory { padding: 140px 0; overflow: hidden; }
+.trajectory { padding: 72px 0 140px; overflow: hidden; }
 .trajectory-bg {
   position: absolute;
   top: 50%; right: -4%;
@@ -1079,9 +1155,29 @@ body.nav-open { overflow: hidden; }
 .traj-tag-teal { background: rgba(8,145,178,0.1); color: var(--teal); }
 
 /* ================================================================
+   DATOS RÁPIDOS — antes de Contacto
+   ================================================================ */
+.facts { padding: 90px 0 0; }
+.facts-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .facts-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.facts-item { background: #fff; padding: 24px 22px; display: flex; flex-direction: column; gap: 6px; }
+.facts-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+.facts-value { font-size: 0.98rem; color: var(--ink); line-height: 1.4; }
+
+/* ================================================================
    CONTACTO
    ================================================================ */
-.contact { padding: 140px 0 100px; }
+.contact { padding: 90px 0 70px; }
 .contact-inner { max-width: 720px; }
 .contact-title {
   font-family: var(--font-display);
@@ -1182,7 +1278,7 @@ body.nav-open { overflow: hidden; }
 }
 .video-media video { width: 100%; height: 100%; display: block; background: #000; object-fit: cover; }
 .video-tag {
-  position: absolute; top: 16px; left: 16px; z-index: 2;
+  position: absolute; bottom: 16px; left: 16px; z-index: 2;
   font-family: var(--font-body);
   font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
   background: #fff; color: var(--ink);
@@ -1371,12 +1467,6 @@ body.nav-open { overflow: hidden; }
     </nav>
 
     <div class="header-right">
-      <div class="live-clock" aria-live="off">
-        <span class="live-dot"></span>
-        <span id="clockCity">Bogotá D.C.</span>
-        <span class="clock-sep">·</span>
-        <span id="clockTime">00:00:00</span>
-      </div>
       <a href="#contacto" class="btn btn-orange btn-sm">Solicitar clase o asesoría</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
         <span class="nav-toggle-bar"></span>
@@ -1449,7 +1539,7 @@ body.nav-open { overflow: hidden; }
   <div class="hero-shape hero-stat parallax-layer" data-speed="0.22" aria-hidden="true">
     <div class="hero-stat-card">
       <canvas id="statCanvas" class="hero-stat-canvas" aria-label="Animación: población de figuras que se agrupa en un diagrama de barras"></canvas>
-      <span class="hero-stat-label">muestra poblacional</span>
+      <span class="hero-stat-label">Saber 11</span>
     </div>
   </div>
 
@@ -1486,7 +1576,7 @@ body.nav-open { overflow: hidden; }
     <div class="manifesto-copy">
       <p class="eyebrow reveal reveal--fade">El porqué</p>
       <p class="manifesto-text">
-        <span class="line reveal reveal--lines" style="--d:0">Enseñamos matemáticas empezando por el concepto,</span>
+        <span class="line reveal reveal--lines" style="--d:0">Enseño matemáticas empezando por el concepto,</span>
         <span class="line reveal reveal--lines" style="--d:1">no por la fórmula memorizada. Cada idea se construye,</span>
         <span class="line reveal reveal--lines" style="--d:2">se mueve y se comprueba antes de escribirse en el</span>
         <span class="line reveal reveal--lines" style="--d:3">cuaderno — para que el estudiante entienda</span>
@@ -1568,7 +1658,7 @@ body.nav-open { overflow: hidden; }
 <section id="competencias" class="competencias">
   <div class="wrap">
     <p class="eyebrow reveal reveal--fade">Tres competencias</p>
-    <h2 class="section-title reveal reveal--fade">Competencias a desarrollar y/o evaluar</h2>
+    <h2 class="section-title reveal reveal--fade">Las tres competencias del Saber 11</h2>
 
     <div class="comp-grid">
       <article class="comp-card reveal reveal--up" style="--accent: var(--blue);">
@@ -1615,7 +1705,7 @@ body.nav-open { overflow: hidden; }
 <!-- ============ PROCESO ============ -->
 <section id="proceso" class="process">
   <div class="wrap">
-    <p class="eyebrow reveal reveal--fade">Nuestro proceso</p>
+    <p class="eyebrow reveal reveal--fade">Mi proceso</p>
     <h2 class="section-title reveal reveal--fade">No enseñamos para el examen.<br>Preparamos para entender.</h2>
 
     <div class="process-list">
@@ -1639,7 +1729,7 @@ body.nav-open { overflow: hidden; }
       <article class="process-item reveal reveal--left" style="--d:1">
         <span class="process-num">02</span>
         <div>
-          <h3>Enseñamos con fundamento visual</h3>
+          <h3>Enseño con fundamento visual</h3>
           <p>Álgebra visual, geometría dinámica y rutas conceptuales
             construyen la comprensión antes de formalizarla — el mismo
             espíritu de Polypad y GeoGebra.</p>
@@ -1656,7 +1746,7 @@ body.nav-open { overflow: hidden; }
       <article class="process-item reveal reveal--left" style="--d:2">
         <span class="process-num">03</span>
         <div>
-          <h3>Preparamos con rigor Icfes</h3>
+          <h3>Preparo con rigor Icfes</h3>
           <p>Pruebas estandarizadas por competencias, con retroalimentación
             clara sobre los aciertos y un plan de acción personalizado.</p>
         </div>
@@ -1722,6 +1812,21 @@ body.nav-open { overflow: hidden; }
 
             <div id="tileCanvas" class="manip-grid tile-grid"></div>
             <p class="lab-panel-foot">Expresión actual: <strong id="tileExpression">0</strong></p>
+            <p class="tile-select-hint">Arrastra sobre la mesa para seleccionar varias fichas a la vez (o usa Shift/Ctrl + clic) y muévelas juntas.</p>
+
+            <div class="poly-tool">
+              <p class="poly-tool-label">Representar un polinomio (grado máximo 2)</p>
+              <div class="poly-input-row">
+                <input type="text" id="polyInput" class="poly-input" placeholder="Ej: 2x² + 3x − 1" inputmode="text" autocomplete="off">
+                <button type="button" id="polyRepresent" class="poly-btn">Representar</button>
+              </div>
+              <p class="poly-error" id="polyError"></p>
+              <div class="poly-result" id="polyResult">
+                <canvas id="polyGraph" class="poly-graph" aria-label="Gráfica del polinomio"></canvas>
+                <p class="poly-info" id="polyInfo"></p>
+                <p class="poly-note" id="polyNote"></p>
+              </div>
+            </div>
           </div>
 
           <div id="panel-geometria" class="lab-panel hidden">
@@ -1761,6 +1866,20 @@ body.nav-open { overflow: hidden; }
   </div>
 </section>
 
+<!-- ============ QUIÉN ENSEÑA ============ -->
+<section class="intro-person">
+  <div class="wrap">
+    <div class="intro-person-inner reveal reveal--fade">
+      <p class="intro-person-text">
+        Soy <strong>Luis Alejandro</strong>, matemático y docente desde 2014.
+        He enseñado en el aula, he liderado áreas de matemáticas y he
+        dirigido colegios; hoy acompaño a estudiantes que quieren entender,
+        no solo aprobar.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TRAYECTORIA ============ -->
 <section id="trayectoria" class="trajectory">
   <div class="trajectory-bg parallax-layer" data-speed="0.08" aria-hidden="true">τ</div>
@@ -1771,39 +1890,69 @@ body.nav-open { overflow: hidden; }
     <div class="traj-list">
       <div class="traj-row reveal reveal--fade" style="--d:0">
         <span class="traj-index">01</span>
-        <span class="traj-role">Rector</span>
-        <span class="traj-org">Liceo Campo David · 2025–actualidad</span>
-        <span class="traj-tag traj-tag-blue">Dirección institucional</span>
+        <span class="traj-role">Docente y Coordinador de Pre-ICFES</span>
+        <span class="traj-org">Gimnasio Bilingüe Campestre Marie Curie · 2026–actualidad</span>
+        <span class="traj-tag traj-tag-blue">Preparación Saber 11</span>
       </div>
       <div class="traj-row reveal reveal--fade" style="--d:1">
         <span class="traj-index">02</span>
-        <span class="traj-role">Coordinador Académico General</span>
-        <span class="traj-org">Liceo Campo David · 2024–2025</span>
-        <span class="traj-tag traj-tag-violet">Coordinación pedagógica</span>
+        <span class="traj-role">Rector</span>
+        <span class="traj-org">Liceo Campo David · 2025–2026</span>
+        <span class="traj-tag traj-tag-violet">Dirección institucional</span>
       </div>
       <div class="traj-row reveal reveal--fade" style="--d:2">
         <span class="traj-index">03</span>
-        <span class="traj-role">Jefe de Área de Matemáticas</span>
-        <span class="traj-org">Liceo Campo David · 2022–2024</span>
-        <span class="traj-tag traj-tag-green">Liderazgo curricular</span>
+        <span class="traj-role">Coordinador Académico General</span>
+        <span class="traj-org">Liceo Campo David · 2024–2025</span>
+        <span class="traj-tag traj-tag-green">Coordinación pedagógica</span>
       </div>
       <div class="traj-row reveal reveal--fade" style="--d:3">
         <span class="traj-index">04</span>
-        <span class="traj-role">Docente de Matemáticas · Bachillerato</span>
-        <span class="traj-org">Liceo Campo David · desde 2021</span>
-        <span class="traj-tag traj-tag-orange">Aula y acompañamiento</span>
+        <span class="traj-role">Jefe de Área de Matemáticas</span>
+        <span class="traj-org">Liceo Campo David · 2022–2024</span>
+        <span class="traj-tag traj-tag-orange">Liderazgo curricular</span>
       </div>
       <div class="traj-row reveal reveal--fade" style="--d:4">
         <span class="traj-index">05</span>
         <span class="traj-role">Docente de Matemáticas · Bachillerato</span>
-        <span class="traj-org">Gimnasio Campestre Marie Curie · 2014–2020</span>
-        <span class="traj-tag traj-tag-red">Aula, Pre-ICFES y jefatura de nivel</span>
+        <span class="traj-org">Liceo Campo David · 2021–2026</span>
+        <span class="traj-tag traj-tag-red">Aula y acompañamiento</span>
       </div>
       <div class="traj-row reveal reveal--fade" style="--d:5">
         <span class="traj-index">06</span>
+        <span class="traj-role">Coordinador y Jefe del Área de Matemáticas</span>
+        <span class="traj-org">Gimnasio Campestre Marie Curie · 2014–2020</span>
+        <span class="traj-tag traj-tag-teal">Aula, Pre-ICFES y liderazgo curricular</span>
+      </div>
+      <div class="traj-row reveal reveal--fade" style="--d:6">
+        <span class="traj-index">07</span>
         <span class="traj-role">Validador de Preguntas Tipo ICFES</span>
         <span class="traj-org">Corpoeducación · 2019</span>
-        <span class="traj-tag traj-tag-teal">Diseño de evaluación</span>
+        <span class="traj-tag traj-tag-blue">Diseño de evaluación</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS RÁPIDOS ============ -->
+<section class="facts">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="facts-item reveal reveal--fade" style="--d:0">
+        <span class="facts-label">Grados</span>
+        <span class="facts-value">Bachillerato, con énfasis en Saber 11</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:1">
+        <span class="facts-label">Modalidad</span>
+        <span class="facts-value">Virtual</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:2">
+        <span class="facts-label">Duración</span>
+        <span class="facts-value">Sesiones de 60 o 90 minutos</span>
+      </div>
+      <div class="facts-item reveal reveal--fade" style="--d:3">
+        <span class="facts-label">Valor</span>
+        <span class="facts-value">Según el plan y la frecuencia</span>
       </div>
     </div>
   </div>
@@ -1815,13 +1964,13 @@ body.nav-open { overflow: hidden; }
     <p class="eyebrow reveal reveal--fade">Contacto</p>
     <h2 class="contact-title reveal reveal--lines">¿Empezamos?</h2>
     <p class="contact-sub reveal reveal--fade">
-      Cuéntanos el grado y el objetivo del estudiante — te respondemos
+      Cuéntame el grado y el objetivo del estudiante — te respondo
       con los siguientes pasos.
     </p>
 
     <div class="contact-cta reveal reveal--fade">
-      <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-orange">Solicitar clase o asesoría</a>
-      <p class="form-note">Toma menos de un minuto.</p>
+      <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-orange">Solicitar clase o Asesoría</a>
+      <p class="form-note">Toma menos de 2 minutos.</p>
     </div>
   </div>
 </section>
@@ -2087,6 +2236,162 @@ function initAlgebraTiles() {
   let tiles = [];
   let counter = 0;
 
+  // ------------------------------------------------------------
+  // selección múltiple: Shift/Ctrl + clic añade o quita una ficha
+  // de la selección; arrastrar sobre la mesa vacía dibuja un
+  // rectángulo (marquee) que selecciona todas las fichas que toca;
+  // arrastrar cualquier ficha seleccionada mueve a todo el grupo junto
+  // ------------------------------------------------------------
+  const selected = new Set();
+  let dragMode = null; // 'tiles' | 'marquee'
+  let dragStartClient = { x: 0, y: 0 };
+  let dragOrigins = new Map();
+  let marqueeEl = null;
+  let marqueeOrigin = { x: 0, y: 0 };
+  let marqueeAdditive = false;
+
+  function findTile(id) { return tiles.find((t) => t.id === id); }
+
+  function clearSelection() {
+    selected.forEach((id) => { const t = findTile(id); if (t) t.el.classList.remove('is-selected'); });
+    selected.clear();
+  }
+  function selectTile(id, additive) {
+    if (!additive) clearSelection();
+    selected.add(id);
+    const t = findTile(id);
+    if (t) t.el.classList.add('is-selected');
+  }
+  function toggleTile(id) {
+    if (selected.has(id)) {
+      selected.delete(id);
+      const t = findTile(id);
+      if (t) t.el.classList.remove('is-selected');
+    } else {
+      selectTile(id, true);
+    }
+  }
+
+  function startTileDrag(id, clientX, clientY, additive) {
+    if (additive) {
+      toggleTile(id);
+    } else if (!selected.has(id)) {
+      selectTile(id, false);
+    }
+    if (!selected.has(id)) { dragMode = null; return; } // se desmarcó con Shift/Ctrl
+    dragMode = 'tiles';
+    dragStartClient = { x: clientX, y: clientY };
+    dragOrigins = new Map();
+    selected.forEach((selId) => {
+      const t = findTile(selId);
+      if (!t) return;
+      dragOrigins.set(selId, { left: parseFloat(t.el.style.left) || 0, top: parseFloat(t.el.style.top) || 0 });
+      t.el.style.zIndex = 10;
+    });
+  }
+  function moveTileDrag(clientX, clientY) {
+    if (dragMode !== 'tiles') return;
+    const dx = clientX - dragStartClient.x;
+    const dy = clientY - dragStartClient.y;
+    dragOrigins.forEach((origin, id) => {
+      const t = findTile(id);
+      if (!t) return;
+      let x = origin.left + dx;
+      let y = origin.top + dy;
+      x = Math.max(-16, Math.min(canvas.clientWidth - 16, x));
+      y = Math.max(-16, Math.min(canvas.clientHeight - 16, y));
+      t.el.style.left = `${x}px`;
+      t.el.style.top = `${y}px`;
+    });
+  }
+  function endTileDrag() {
+    if (dragMode === 'tiles') {
+      selected.forEach((id) => { const t = findTile(id); if (t) t.el.style.zIndex = 2; });
+    }
+    dragMode = null;
+  }
+
+  function startMarquee(clientX, clientY, additive) {
+    dragMode = 'marquee';
+    marqueeAdditive = additive;
+    const boundsRect = canvas.getBoundingClientRect();
+    marqueeOrigin = { x: clientX - boundsRect.left, y: clientY - boundsRect.top };
+    marqueeEl = document.createElement('div');
+    marqueeEl.className = 'tile-marquee';
+    marqueeEl.style.left = `${marqueeOrigin.x}px`;
+    marqueeEl.style.top = `${marqueeOrigin.y}px`;
+    marqueeEl.style.width = '0px';
+    marqueeEl.style.height = '0px';
+    canvas.appendChild(marqueeEl);
+  }
+  function moveMarquee(clientX, clientY) {
+    if (dragMode !== 'marquee' || !marqueeEl) return;
+    const boundsRect = canvas.getBoundingClientRect();
+    const curX = clientX - boundsRect.left;
+    const curY = clientY - boundsRect.top;
+    const x = Math.min(curX, marqueeOrigin.x);
+    const y = Math.min(curY, marqueeOrigin.y);
+    const w = Math.abs(curX - marqueeOrigin.x);
+    const h = Math.abs(curY - marqueeOrigin.y);
+    marqueeEl.style.left = `${x}px`;
+    marqueeEl.style.top = `${y}px`;
+    marqueeEl.style.width = `${w}px`;
+    marqueeEl.style.height = `${h}px`;
+  }
+  function endMarquee() {
+    if (dragMode !== 'marquee' || !marqueeEl) { dragMode = null; return; }
+    const mRect = {
+      left: parseFloat(marqueeEl.style.left), top: parseFloat(marqueeEl.style.top),
+      width: parseFloat(marqueeEl.style.width), height: parseFloat(marqueeEl.style.height),
+    };
+    const moved = mRect.width > 3 || mRect.height > 3;
+    if (moved) {
+      if (!marqueeAdditive) clearSelection();
+      tiles.forEach((t) => {
+        const tx = parseFloat(t.el.style.left) || 0;
+        const ty = parseFloat(t.el.style.top) || 0;
+        const tw = t.el.offsetWidth, th = t.el.offsetHeight;
+        const intersects = tx < mRect.left + mRect.width && tx + tw > mRect.left &&
+                            ty < mRect.top + mRect.height && ty + th > mRect.top;
+        if (intersects) selectTile(t.id, true);
+      });
+    } else if (!marqueeAdditive) {
+      clearSelection();
+    }
+    marqueeEl.remove();
+    marqueeEl = null;
+    dragMode = null;
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.target !== canvas) return;
+    startMarquee(e.clientX, e.clientY, e.shiftKey || e.ctrlKey || e.metaKey);
+  });
+  canvas.addEventListener('touchstart', (e) => {
+    if (e.target !== canvas) return;
+    const t = e.touches[0];
+    startMarquee(t.clientX, t.clientY, false);
+  }, { passive: true });
+
+  window.addEventListener('mousemove', (e) => {
+    if (dragMode === 'tiles') moveTileDrag(e.clientX, e.clientY);
+    else if (dragMode === 'marquee') moveMarquee(e.clientX, e.clientY);
+  });
+  window.addEventListener('mouseup', () => {
+    if (dragMode === 'tiles') endTileDrag();
+    else if (dragMode === 'marquee') endMarquee();
+  });
+  window.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    if (dragMode === 'tiles') moveTileDrag(t.clientX, t.clientY);
+    else if (dragMode === 'marquee') moveMarquee(t.clientX, t.clientY);
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    if (dragMode === 'tiles') endTileDrag();
+    else if (dragMode === 'marquee') endMarquee();
+  });
+
   function updateExpression() {
     const counts = { x2: 0, x: 0, 1: 0 };
     tiles.forEach((t) => { counts[t.type] += t.sign; });
@@ -2133,10 +2438,24 @@ function initAlgebraTiles() {
       el.textContent = `-${spec.label || '1'}`;
     }
 
+    // ubicación ordenada: cada tipo de ficha tiene su propia fila (x², x, 1)
+    // y se ocupa el primer hueco libre de izquierda a derecha
     const cw = canvas.clientWidth || 300;
-    const ch = canvas.clientHeight || 320;
-    const startX = 16 + Math.random() * Math.max(10, cw - spec.w - 32);
-    const startY = 16 + Math.random() * Math.max(10, ch - spec.h - 32);
+    const LANE_Y = { x2: 14, x: 100, 1: 176 };
+    const GAP = type === '1' ? 8 : 10;
+    const cols = Math.max(1, Math.floor((cw - 28 + GAP) / (spec.w + GAP)));
+    const overlaps = (x, y) => tiles.some((t) => {
+      const tx = parseFloat(t.el.style.left), ty = parseFloat(t.el.style.top);
+      const tw = parseFloat(t.el.style.width), th = parseFloat(t.el.style.height);
+      return x < tx + tw + 2 && x + spec.w + 2 > tx && y < ty + th + 2 && y + spec.h + 2 > ty;
+    });
+    let startX = 14, startY = LANE_Y[type];
+    search: for (let r = 0; r < 12; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = 14 + c * (spec.w + GAP), y = LANE_Y[type] + r * (spec.h + GAP);
+        if (!overlaps(x, y)) { startX = x; startY = y; break search; }
+      }
+    }
     el.style.left = `${startX}px`;
     el.style.top = `${startY}px`;
 
@@ -2149,53 +2468,26 @@ function initAlgebraTiles() {
     removeBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
     removeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      selected.delete(id);
       tiles = tiles.filter((t) => t.id !== id);
       el.remove();
       updateExpression();
     });
     el.appendChild(removeBtn);
 
-    makeDraggableTile(el, canvas);
+    el.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      startTileDrag(id, e.clientX, e.clientY, e.shiftKey || e.ctrlKey || e.metaKey);
+    });
+    el.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      const t = e.touches[0];
+      startTileDrag(id, t.clientX, t.clientY, false);
+    }, { passive: true });
+
     canvas.appendChild(el);
     tiles.push({ id, type, sign, el });
     updateExpression();
-  }
-
-  function makeDraggableTile(el, bounds) {
-    let offsetX = 0, offsetY = 0, dragging = false;
-
-    const onDown = (clientX, clientY) => {
-      const rect = el.getBoundingClientRect();
-      offsetX = clientX - rect.left;
-      offsetY = clientY - rect.top;
-      dragging = true;
-      el.style.zIndex = 10;
-    };
-    const onMove = (clientX, clientY) => {
-      if (!dragging) return;
-      const boundsRect = bounds.getBoundingClientRect();
-      let x = clientX - boundsRect.left - offsetX;
-      let y = clientY - boundsRect.top - offsetY;
-      x = Math.max(-16, Math.min(bounds.clientWidth - 16, x));
-      y = Math.max(-16, Math.min(bounds.clientHeight - 16, y));
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-    };
-    const onUp = () => { dragging = false; el.style.zIndex = 1; };
-
-    el.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
-    window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-    window.addEventListener('mouseup', onUp);
-
-    el.addEventListener('touchstart', (e) => {
-      const t = e.touches[0];
-      onDown(t.clientX, t.clientY);
-    }, { passive: true });
-    window.addEventListener('touchmove', (e) => {
-      const t = e.touches[0];
-      onMove(t.clientX, t.clientY);
-    }, { passive: true });
-    window.addEventListener('touchend', onUp);
   }
 
   swatches.forEach((btn) => {
@@ -2208,6 +2500,7 @@ function initAlgebraTiles() {
     clearBtn.addEventListener('click', () => {
       tiles.forEach((t) => t.el.remove());
       tiles = [];
+      clearSelection();
       updateExpression();
     });
   }
@@ -2219,6 +2512,229 @@ function initAlgebraTiles() {
   addTile('x', 1);
   addTile('1', 1);
   addTile('1', 1);
+
+  // ------------------------------------------------------------
+  // representar un polinomio escrito a mano (grado máximo 2):
+  // se grafica, se calculan vértice/raíces/discriminante y, si los
+  // coeficientes son enteros pequeños, se reconstruye con fichas
+  // ------------------------------------------------------------
+  const polyInputEl = document.getElementById('polyInput');
+  const polyBtn = document.getElementById('polyRepresent');
+  const polyErrorEl = document.getElementById('polyError');
+  const polyResultEl = document.getElementById('polyResult');
+  const polyCanvas = document.getElementById('polyGraph');
+  const polyCtx = polyCanvas ? polyCanvas.getContext('2d') : null;
+  const polyInfoEl = document.getElementById('polyInfo');
+  const polyNoteEl = document.getElementById('polyNote');
+
+  function parseCoef(str) {
+    if (str === '' || str === '+') return 1;
+    if (str === '-') return -1;
+    return parseFloat(str);
+  }
+
+  function parsePolynomial(raw) {
+    let s = (raw || '').trim();
+    if (!s) return { error: 'Escribe un polinomio, por ejemplo 2x² + 3x − 1.' };
+    s = s.toLowerCase().replace(/\s+/g, '').replace(/²/g, '^2').replace(/−/g, '-').replace(/·/g, '');
+    const badExp = s.match(/\^(\d+)/g);
+    if (badExp && badExp.some((m) => m !== '^2')) {
+      return { error: 'Solo se admite hasta grado 2 (términos con x²).' };
+    }
+    if (!/^[+-]?[0-9x^.]+([+-][0-9x^.]+)*$/.test(s)) {
+      return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
+    }
+    const terms = s.match(/[+-]?[^+-]+/g) || [];
+    let a = 0, b = 0, c = 0;
+    for (const term of terms) {
+      if (term.includes('x^2')) {
+        a += parseCoef(term.replace('x^2', ''));
+      } else if (term.includes('x')) {
+        b += parseCoef(term.replace('x', ''));
+      } else {
+        const n = parseFloat(term);
+        if (Number.isNaN(n)) return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
+        c += n;
+      }
+    }
+    return { a, b, c };
+  }
+
+  function fmtNum(n) {
+    const r = Math.round(n * 100) / 100;
+    return Number.isInteger(r) ? String(r) : r.toFixed(2);
+  }
+
+  function buildPolyInfo(a, b, c) {
+    const parts = [];
+    if (a !== 0) parts.push(formatTerm(a, 'x²'));
+    if (b !== 0) parts.push(formatTerm(b, 'x'));
+    if (c !== 0 || (a === 0 && b === 0)) parts.push(formatTerm(c, ''));
+    let expr = parts.length ? parts[0] : '0';
+    for (let i = 1; i < parts.length; i++) {
+      expr += parts[i].startsWith('-') ? ` − ${parts[i].slice(1)}` : ` + ${parts[i]}`;
+    }
+
+    let info = `<strong>f(x) = ${expr}</strong><br>`;
+    if (a !== 0) {
+      const hV = -b / (2 * a), kV = c - (b * b) / (4 * a);
+      const disc = b * b - 4 * a * c;
+      info += `Vértice: (${fmtNum(hV)}, ${fmtNum(kV)}) · Eje de simetría: x = ${fmtNum(hV)}<br>`;
+      info += `Discriminante: Δ = ${fmtNum(disc)} `;
+      if (disc > 0) {
+        const sq = Math.sqrt(disc);
+        info += `(dos raíces reales) · Raíces: x₁ = ${fmtNum((-b - sq) / (2 * a))}, x₂ = ${fmtNum((-b + sq) / (2 * a))}`;
+      } else if (disc === 0) {
+        info += `(una raíz doble) · Raíz: x = ${fmtNum(hV)}`;
+      } else {
+        info += `(sin raíces reales)`;
+      }
+    } else if (b !== 0) {
+      info += `Función lineal · Pendiente: ${fmtNum(b)} · Raíz: x = ${fmtNum(-c / b)} · Intersecto y: (0, ${fmtNum(c)})`;
+    } else {
+      info += `Función constante · ${c === 0 ? 'toda x es raíz' : 'sin raíces'}`;
+    }
+    return info;
+  }
+
+  function drawPolyGraph(a, b, c) {
+    if (!polyCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = polyCanvas.clientWidth, h = polyCanvas.clientHeight;
+    if (!w || !h) return;
+    polyCanvas.width = w * dpr;
+    polyCanvas.height = h * dpr;
+    polyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    polyCtx.clearRect(0, 0, w, h);
+
+    let xMin, xMax, hV = 0, kV = 0, roots = [];
+    if (a !== 0) {
+      hV = -b / (2 * a);
+      kV = c - (b * b) / (4 * a);
+      xMin = hV - 5; xMax = hV + 5;
+      const disc = b * b - 4 * a * c;
+      if (disc >= 0) {
+        const sq = Math.sqrt(disc);
+        roots = [(-b - sq) / (2 * a), (-b + sq) / (2 * a)];
+        xMin = Math.min(xMin, Math.min(...roots) - 1);
+        xMax = Math.max(xMax, Math.max(...roots) + 1);
+      }
+    } else if (b !== 0) {
+      xMin = -5; xMax = 5;
+      roots = [-c / b];
+    } else {
+      xMin = -5; xMax = 5;
+    }
+
+    const f = (x) => a * x * x + b * x + c;
+    let yMin = Infinity, yMax = -Infinity;
+    const SAMPLES = 80;
+    for (let i = 0; i <= SAMPLES; i++) {
+      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
+      const y = f(x);
+      yMin = Math.min(yMin, y);
+      yMax = Math.max(yMax, y);
+    }
+    if (a === 0 && b === 0) { yMin = c - 5; yMax = c + 5; }
+    if (yMin === yMax) { yMin -= 5; yMax += 5; }
+    const yPad = (yMax - yMin) * 0.12;
+    yMin -= yPad; yMax += yPad;
+
+    const toPx = (x, y) => [((x - xMin) / (xMax - xMin)) * w, h - ((y - yMin) / (yMax - yMin)) * h];
+
+    polyCtx.strokeStyle = 'rgba(100,116,139,0.35)';
+    polyCtx.lineWidth = 1;
+    if (yMin < 0 && yMax > 0) {
+      const [, y0] = toPx(0, 0);
+      polyCtx.beginPath(); polyCtx.moveTo(0, y0); polyCtx.lineTo(w, y0); polyCtx.stroke();
+    }
+    if (xMin < 0 && xMax > 0) {
+      const [x0] = toPx(0, 0);
+      polyCtx.beginPath(); polyCtx.moveTo(x0, 0); polyCtx.lineTo(x0, h); polyCtx.stroke();
+    }
+
+    if (a !== 0) {
+      const [hx] = toPx(hV, 0);
+      polyCtx.save();
+      polyCtx.setLineDash([3, 4]);
+      polyCtx.strokeStyle = 'rgba(124,58,237,0.45)';
+      polyCtx.beginPath(); polyCtx.moveTo(hx, 0); polyCtx.lineTo(hx, h); polyCtx.stroke();
+      polyCtx.restore();
+    }
+
+    polyCtx.beginPath();
+    polyCtx.strokeStyle = '#2563EB';
+    polyCtx.lineWidth = 2.5;
+    for (let i = 0; i <= SAMPLES; i++) {
+      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
+      const [px, py] = toPx(x, f(x));
+      i === 0 ? polyCtx.moveTo(px, py) : polyCtx.lineTo(px, py);
+    }
+    polyCtx.stroke();
+
+    polyCtx.fillStyle = '#EF4444';
+    roots.forEach((r) => {
+      const [px, py] = toPx(r, 0);
+      polyCtx.beginPath(); polyCtx.arc(px, py, 4, 0, Math.PI * 2); polyCtx.fill();
+    });
+
+    if (a !== 0) {
+      const [px, py] = toPx(hV, kV);
+      polyCtx.fillStyle = '#7C3AED';
+      polyCtx.beginPath(); polyCtx.arc(px, py, 4.5, 0, Math.PI * 2); polyCtx.fill();
+    }
+
+    const [py0x, py0y] = toPx(0, c);
+    if (py0x >= 0 && py0x <= w) {
+      polyCtx.fillStyle = '#16A34A';
+      polyCtx.beginPath(); polyCtx.arc(py0x, py0y, 4, 0, Math.PI * 2); polyCtx.fill();
+    }
+  }
+
+  let lastRepresented = null;
+
+  function representFromInput() {
+    if (!polyInputEl) return;
+    const parsed = parsePolynomial(polyInputEl.value);
+    if (parsed.error) {
+      polyErrorEl.textContent = parsed.error;
+      polyErrorEl.classList.add('is-visible');
+      polyResultEl.classList.remove('is-visible');
+      return;
+    }
+    polyErrorEl.classList.remove('is-visible');
+    const { a, b, c } = parsed;
+    lastRepresented = { a, b, c };
+    polyResultEl.classList.add('is-visible');
+    requestAnimationFrame(() => drawPolyGraph(a, b, c));
+    polyInfoEl.innerHTML = buildPolyInfo(a, b, c);
+
+    const isInt = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(c);
+    const total = Math.abs(a) + Math.abs(b) + Math.abs(c);
+    if (isInt && total > 0 && total <= 12) {
+      tiles.forEach((t) => t.el.remove());
+      tiles = [];
+      clearSelection();
+      if (a !== 0) for (let i = 0; i < Math.abs(a); i++) addTile('x2', Math.sign(a));
+      if (b !== 0) for (let i = 0; i < Math.abs(b); i++) addTile('x', Math.sign(b));
+      if (c !== 0) for (let i = 0; i < Math.abs(c); i++) addTile('1', Math.sign(c));
+      polyNoteEl.textContent = 'También se representó con fichas de álgebra en la mesa de arriba.';
+    } else if (!isInt) {
+      polyNoteEl.textContent = 'Los coeficientes no son enteros, así que no se muestran fichas — solo la gráfica.';
+    } else if (total > 12) {
+      polyNoteEl.textContent = 'Los coeficientes son muy grandes para mostrarlos con fichas — solo se muestra la gráfica.';
+    } else {
+      polyNoteEl.textContent = '';
+    }
+  }
+
+  if (polyBtn) polyBtn.addEventListener('click', representFromInput);
+  if (polyInputEl) polyInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') representFromInput(); });
+  window.addEventListener('resize', () => {
+    if (lastRepresented && polyResultEl && polyResultEl.classList.contains('is-visible')) {
+      drawPolyGraph(lastRepresented.a, lastRepresented.b, lastRepresented.c);
+    }
+  });
 }
 
 /* ---------------------------------------------------------
