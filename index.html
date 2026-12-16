@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+[hidden] { display: none !important; }
 /* ================================================================
    FUNDAMENTO MATEMÁTICO — hoja de estilos editorial
    Tipografía: Fraunces (display) + Manrope (UI/cuerpo)
@@ -1472,7 +1473,7 @@ body.nav-open { overflow: hidden; }
 
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#laboratorio">Laboratorio</a>
-      <a href="#proceso">Proceso</a>
+      <!-- OCULTO (restaurar junto con la sección #proceso): <a href="#proceso">Proceso</a> -->
       <a href="#videos">Videos</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#contacto">Contacto</a>
@@ -1500,10 +1501,10 @@ body.nav-open { overflow: hidden; }
   </div>
   <nav class="mobile-nav-list wrap" aria-label="Navegación móvil">
     <a href="#laboratorio"><span class="mobile-nav-index">01</span>Laboratorio</a>
-    <a href="#proceso"><span class="mobile-nav-index">02</span>Proceso</a>
-    <a href="#videos"><span class="mobile-nav-index">03</span>Videos</a>
-    <a href="#trayectoria"><span class="mobile-nav-index">04</span>Trayectoria</a>
-    <a href="#contacto"><span class="mobile-nav-index">05</span>Contacto</a>
+    <!-- OCULTO (restaurar con la sección #proceso y renumerar): <a href="#proceso"><span class="mobile-nav-index">02</span>Proceso</a> -->
+    <a href="#videos"><span class="mobile-nav-index">02</span>Videos</a>
+    <a href="#trayectoria"><span class="mobile-nav-index">03</span>Trayectoria</a>
+    <a href="#contacto"><span class="mobile-nav-index">04</span>Contacto</a>
   </nav>
   <div class="wrap mobile-nav-foot">
     <a href="#contacto" class="btn btn-orange">Solicitar clase o asesoría</a>
@@ -1715,7 +1716,9 @@ body.nav-open { overflow: hidden; }
 </section>
 
 <!-- ============ PROCESO ============ -->
-<section id="proceso" class="process">
+<!-- SECCIÓN "MI PROCESO" OCULTA: para volver a mostrarla, quita el atributo hidden de la sección siguiente
+     y restaura los enlaces comentados "Proceso" en los dos menús. -->
+<section id="proceso" class="process" hidden>
   <div class="wrap">
     <p class="eyebrow reveal reveal--fade">Mi proceso</p>
     <h2 class="section-title reveal reveal--fade">No enseño para el examen.<br>Preparo para entender.</h2>
