@@ -1056,7 +1056,16 @@ body.nav-open { overflow: hidden; }
 }
 .poly-info { margin: 12px 0 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.7; }
 .poly-info strong { color: var(--ink); }
-.poly-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+.fn-input-row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.fn-input-label { font-family: var(--font-display); font-size: 1.1rem; color: var(--ink); }
+.fn-input { flex: 1 1 220px; min-width: 0; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--hairline); font-family: var(--font-body); font-size: 1rem; background: #fff; }
+.fn-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.fn-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+.fn-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hairline); background: #fff; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: all 0.15s ease; }
+.fn-chip:hover { border-color: var(--blue); color: var(--blue); }
+.fn-chip.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tile-actions { display: flex; gap: 16px; flex-shrink: 0; }
+.poly-note { margin: 10px 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
 
 /* ================================================================
    QUIÉN ENSEÑA — presentación personal breve, sin foto
@@ -1168,11 +1177,11 @@ body.nav-open { overflow: hidden; }
   grid-template-columns: 1fr;
 }
 @media (min-width: 720px) {
-  .facts-grid { grid-template-columns: repeat(4, 1fr); }
+  .facts-grid { grid-template-columns: repeat(3, 1fr); }
 }
-.facts-item { background: #fff; padding: 24px 22px; display: flex; flex-direction: column; gap: 6px; }
-.facts-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
-.facts-value { font-size: 0.98rem; color: var(--ink); line-height: 1.4; }
+.facts-item { background: #fff; padding: 34px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.facts-label { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+.facts-value { font-size: 1.35rem; color: var(--ink); line-height: 1.35; font-weight: 500; }
 
 /* ================================================================
    CONTACTO
@@ -1706,13 +1715,13 @@ body.nav-open { overflow: hidden; }
 <section id="proceso" class="process">
   <div class="wrap">
     <p class="eyebrow reveal reveal--fade">Mi proceso</p>
-    <h2 class="section-title reveal reveal--fade">No enseñamos para el examen.<br>Preparamos para entender.</h2>
+    <h2 class="section-title reveal reveal--fade">No enseño para el examen.<br>Preparo para entender.</h2>
 
     <div class="process-list">
       <article class="process-item reveal reveal--left" style="--d:0">
         <span class="process-num">01</span>
         <div>
-          <h3>Ubicamos el punto de partida</h3>
+          <h3>Ubico el punto de partida</h3>
           <p>Una primera prueba corta ubica el punto de partida real del
             estudiante, sin suposiciones y con retroalimentación directa
             en la misma sesión.</p>
@@ -1769,7 +1778,7 @@ body.nav-open { overflow: hidden; }
     <p class="eyebrow reveal reveal--fade">Metodología</p>
     <h2 class="section-title reveal reveal--fade">Un laboratorio para construir, mover y comprobar cada concepto</h2>
     <p class="section-lead reveal reveal--fade">
-      Antes de memorizar una fórmula, la exploramos con álgebra visual,
+      Antes de memorizar una fórmula, la exploro contigo con álgebra visual,
       geometría dinámica y mapas conceptuales.
     </p>
 
@@ -1798,7 +1807,7 @@ body.nav-open { overflow: hidden; }
                 <h3>Fichas de álgebra</h3>
                 <p>Toca una ficha de la paleta para añadirla a la mesa, arrástrala para acomodarla, y toca la × para quitarla. Intenta representar (x + 2)(x + 1) usando 1 ficha x², 3 fichas x y 2 fichas 1.</p>
               </div>
-              <button type="button" id="clearTiles" class="link-btn">Vaciar mesa</button>
+              <div class="tile-actions"><button type="button" id="arrangeTiles" class="link-btn">Ordenar fichas</button><button type="button" id="clearTiles" class="link-btn">Vaciar mesa</button></div>
             </div>
 
             <div class="tile-palette" role="group" aria-label="Paleta de fichas">
@@ -1815,23 +1824,43 @@ body.nav-open { overflow: hidden; }
             <p class="tile-select-hint">Arrastra sobre la mesa para seleccionar varias fichas a la vez (o usa Shift/Ctrl + clic) y muévelas juntas.</p>
 
             <div class="poly-tool">
-              <p class="poly-tool-label">Representar un polinomio (grado máximo 2)</p>
+              <p class="poly-tool-label">Escribe un polinomio (grado máximo 2) y se arma con fichas</p>
               <div class="poly-input-row">
                 <input type="text" id="polyInput" class="poly-input" placeholder="Ej: 2x² + 3x − 1" inputmode="text" autocomplete="off">
-                <button type="button" id="polyRepresent" class="poly-btn">Representar</button>
+                <button type="button" id="polyRepresent" class="poly-btn">Armar con fichas</button>
               </div>
               <p class="poly-error" id="polyError"></p>
-              <div class="poly-result" id="polyResult">
-                <canvas id="polyGraph" class="poly-graph" aria-label="Gráfica del polinomio"></canvas>
-                <p class="poly-info" id="polyInfo"></p>
-                <p class="poly-note" id="polyNote"></p>
-              </div>
+              <p class="poly-note is-visible" id="polyNote"></p>
             </div>
           </div>
 
           <div id="panel-geometria" class="lab-panel hidden">
             <div class="lab-panel-head">
-              <h3>f(x) = <span class="c-blue" id="coefA">2</span>·sen(<span class="c-violet" id="coefB">1</span>(x − <span class="c-green" id="coefC">0</span>)) + <span class="c-orange" id="coefD">0</span></h3>
+              <div>
+                <h3>f(x) = <span class="c-blue" id="coefA">2</span>·g(<span class="c-violet" id="coefB">1</span>(x − <span class="c-green" id="coefC">0</span>)) + <span class="c-orange" id="coefD">0</span></h3>
+                <p>Escribe la función base g(x) o elige una, y mueve los deslizadores para transformarla.</p>
+              </div>
+            </div>
+            <div class="fn-input-row">
+              <label class="fn-input-label" for="fnInput">g(x) =</label>
+              <input type="text" id="fnInput" class="fn-input" value="sen(x)" autocomplete="off" spellcheck="false" placeholder="Ej: x^2 − 3x, e^x, ln(x), 1/(1+e^(−x))">
+              <button type="button" id="fnApply" class="poly-btn">Graficar</button>
+            </div>
+            <p class="poly-error" id="fnError"></p>
+            <div class="fn-presets" role="group" aria-label="Funciones base">
+              <button type="button" class="fn-chip" data-expr="sen(x)">sen x</button>
+              <button type="button" class="fn-chip" data-expr="cos(x)">cos x</button>
+              <button type="button" class="fn-chip" data-expr="tan(x)">tan x</button>
+              <button type="button" class="fn-chip" data-expr="x^2">x²</button>
+              <button type="button" class="fn-chip" data-expr="x^3">x³</button>
+              <button type="button" class="fn-chip" data-expr="sqrt(x)">√x</button>
+              <button type="button" class="fn-chip" data-expr="abs(x)">|x|</button>
+              <button type="button" class="fn-chip" data-expr="1/x">1/x</button>
+              <button type="button" class="fn-chip" data-expr="e^x">eˣ</button>
+              <button type="button" class="fn-chip" data-expr="2^x">2ˣ</button>
+              <button type="button" class="fn-chip" data-expr="ln(x)">ln x</button>
+              <button type="button" class="fn-chip" data-expr="log(x)">log x</button>
+              <button type="button" class="fn-chip" data-expr="1/(1+e^(-x))">logística</button>
             </div>
             <div class="func-canvas-wrap">
               <canvas id="functionPlot" class="func-canvas"></canvas>
@@ -1843,8 +1872,8 @@ body.nav-open { overflow: hidden; }
               <p class="func-hint">Arrastra para mover el plano · rueda o pellizca para hacer zoom</p>
             </div>
             <div class="slider-grid">
-              <label><span>A — amplitud</span><input type="range" min="0.5" max="4" step="0.5" value="2" id="sliderA"></label>
-              <label><span>B — frecuencia</span><input type="range" min="0.5" max="3" step="0.25" value="1" id="sliderB"></label>
+              <label><span>A — estiramiento vertical / amplitud</span><input type="range" min="-4" max="4" step="0.25" value="2" id="sliderA"></label>
+              <label><span>B — estiramiento horizontal / frecuencia</span><input type="range" min="-3" max="3" step="0.25" value="1" id="sliderB"></label>
               <label><span>C — corrimiento horizontal</span><input type="range" min="-6" max="6" step="0.5" value="0" id="sliderC"></label>
               <label><span>D — corrimiento vertical</span><input type="range" min="-4" max="4" step="0.5" value="0" id="sliderD"></label>
             </div>
@@ -1939,18 +1968,14 @@ body.nav-open { overflow: hidden; }
   <div class="wrap">
     <div class="facts-grid">
       <div class="facts-item reveal reveal--fade" style="--d:0">
-        <span class="facts-label">Grados</span>
-        <span class="facts-value">Bachillerato, con énfasis en Saber 11</span>
-      </div>
-      <div class="facts-item reveal reveal--fade" style="--d:1">
         <span class="facts-label">Modalidad</span>
         <span class="facts-value">Virtual</span>
       </div>
-      <div class="facts-item reveal reveal--fade" style="--d:2">
+      <div class="facts-item reveal reveal--fade" style="--d:1">
         <span class="facts-label">Duración</span>
         <span class="facts-value">Sesiones de 60 o 90 minutos</span>
       </div>
-      <div class="facts-item reveal reveal--fade" style="--d:3">
+      <div class="facts-item reveal reveal--fade" style="--d:2">
         <span class="facts-label">Valor</span>
         <span class="facts-value">Según el plan y la frecuencia</span>
       </div>
@@ -1970,7 +1995,7 @@ body.nav-open { overflow: hidden; }
 
     <div class="contact-cta reveal reveal--fade">
       <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-orange">Solicitar clase o Asesoría</a>
-      <p class="form-note">Toma menos de 2 minutos.</p>
+      <p class="form-note">Toma menos de un minuto.</p>
     </div>
   </div>
 </section>
@@ -2309,6 +2334,43 @@ function initAlgebraTiles() {
       selected.forEach((id) => { const t = findTile(id); if (t) t.el.style.zIndex = 2; });
     }
     dragMode = null;
+    annihilate();
+  }
+
+  // una ficha positiva y una negativa del mismo tipo que se superponen
+  // (≥ 60 % del área) se anulan y desaparecen juntas
+  function annihilate() {
+    const gone = new Set();
+    const box = (t) => ({
+      x: parseFloat(t.el.style.left), y: parseFloat(t.el.style.top),
+      w: parseFloat(t.el.style.width), h: parseFloat(t.el.style.height),
+    });
+    for (let i = 0; i < tiles.length; i++) {
+      const p = tiles[i];
+      if (gone.has(p.id)) continue;
+      for (let j = i + 1; j < tiles.length; j++) {
+        const q = tiles[j];
+        if (gone.has(q.id) || q.type !== p.type || q.sign === p.sign) continue;
+        const A = box(p), B = box(q);
+        const ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x);
+        const oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+        if (ox > 0 && oy > 0 && (ox * oy) / (A.w * A.h) >= 0.6) {
+          gone.add(p.id); gone.add(q.id);
+          break;
+        }
+      }
+    }
+    if (!gone.size) return;
+    tiles.filter((t) => gone.has(t.id)).forEach((t) => {
+      selected.delete(t.id);
+      t.el.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      t.el.style.opacity = '0';
+      t.el.style.transform = 'scale(0.6)';
+      t.el.style.pointerEvents = 'none';
+      setTimeout(() => t.el.remove(), 320);
+    });
+    tiles = tiles.filter((t) => !gone.has(t.id));
+    updateExpression();
   }
 
   function startMarquee(clientX, clientY, additive) {
@@ -2490,6 +2552,27 @@ function initAlgebraTiles() {
     updateExpression();
   }
 
+  // acomoda todas las fichas por tipo (x², x, 1), positivas primero
+  function arrange() {
+    const cw = canvas.clientWidth || 300;
+    let y = 14;
+    ['x2', 'x', '1'].forEach((type) => {
+      const spec = TILE_SPECS[type];
+      const group = tiles.filter((t) => t.type === type).sort((p, q) => q.sign - p.sign);
+      if (!group.length) return;
+      const gap = type === '1' ? 8 : 10;
+      const cols = Math.max(1, Math.floor((cw - 28 + gap) / (spec.w + gap)));
+      group.forEach((t, i) => {
+        t.el.style.left = `${14 + (i % cols) * (spec.w + gap)}px`;
+        t.el.style.top = `${y + Math.floor(i / cols) * (spec.h + gap)}px`;
+      });
+      y += Math.ceil(group.length / cols) * (spec.h + gap) + 8;
+    });
+    canvas.style.minHeight = `${Math.max(320, y + 10)}px`;
+  }
+  const arrangeBtn = document.getElementById('arrangeTiles');
+  if (arrangeBtn) arrangeBtn.addEventListener('click', arrange);
+
   swatches.forEach((btn) => {
     btn.addEventListener('click', () => {
       addTile(btn.dataset.type, parseInt(btn.dataset.sign, 10));
@@ -2501,6 +2584,7 @@ function initAlgebraTiles() {
       tiles.forEach((t) => t.el.remove());
       tiles = [];
       clearSelection();
+      canvas.style.minHeight = '';
       updateExpression();
     });
   }
@@ -2512,6 +2596,7 @@ function initAlgebraTiles() {
   addTile('x', 1);
   addTile('1', 1);
   addTile('1', 1);
+  arrange();
 
   // ------------------------------------------------------------
   // representar un polinomio escrito a mano (grado máximo 2):
@@ -2521,10 +2606,6 @@ function initAlgebraTiles() {
   const polyInputEl = document.getElementById('polyInput');
   const polyBtn = document.getElementById('polyRepresent');
   const polyErrorEl = document.getElementById('polyError');
-  const polyResultEl = document.getElementById('polyResult');
-  const polyCanvas = document.getElementById('polyGraph');
-  const polyCtx = polyCanvas ? polyCanvas.getContext('2d') : null;
-  const polyInfoEl = document.getElementById('polyInfo');
   const polyNoteEl = document.getElementById('polyNote');
 
   function parseCoef(str) {
@@ -2565,181 +2646,138 @@ function initAlgebraTiles() {
     return Number.isInteger(r) ? String(r) : r.toFixed(2);
   }
 
-  function buildPolyInfo(a, b, c) {
-    const parts = [];
-    if (a !== 0) parts.push(formatTerm(a, 'x²'));
-    if (b !== 0) parts.push(formatTerm(b, 'x'));
-    if (c !== 0 || (a === 0 && b === 0)) parts.push(formatTerm(c, ''));
-    let expr = parts.length ? parts[0] : '0';
-    for (let i = 1; i < parts.length; i++) {
-      expr += parts[i].startsWith('-') ? ` − ${parts[i].slice(1)}` : ` + ${parts[i]}`;
-    }
-
-    let info = `<strong>f(x) = ${expr}</strong><br>`;
-    if (a !== 0) {
-      const hV = -b / (2 * a), kV = c - (b * b) / (4 * a);
-      const disc = b * b - 4 * a * c;
-      info += `Vértice: (${fmtNum(hV)}, ${fmtNum(kV)}) · Eje de simetría: x = ${fmtNum(hV)}<br>`;
-      info += `Discriminante: Δ = ${fmtNum(disc)} `;
-      if (disc > 0) {
-        const sq = Math.sqrt(disc);
-        info += `(dos raíces reales) · Raíces: x₁ = ${fmtNum((-b - sq) / (2 * a))}, x₂ = ${fmtNum((-b + sq) / (2 * a))}`;
-      } else if (disc === 0) {
-        info += `(una raíz doble) · Raíz: x = ${fmtNum(hV)}`;
-      } else {
-        info += `(sin raíces reales)`;
-      }
-    } else if (b !== 0) {
-      info += `Función lineal · Pendiente: ${fmtNum(b)} · Raíz: x = ${fmtNum(-c / b)} · Intersecto y: (0, ${fmtNum(c)})`;
-    } else {
-      info += `Función constante · ${c === 0 ? 'toda x es raíz' : 'sin raíces'}`;
-    }
-    return info;
-  }
-
-  function drawPolyGraph(a, b, c) {
-    if (!polyCtx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = polyCanvas.clientWidth, h = polyCanvas.clientHeight;
-    if (!w || !h) return;
-    polyCanvas.width = w * dpr;
-    polyCanvas.height = h * dpr;
-    polyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    polyCtx.clearRect(0, 0, w, h);
-
-    let xMin, xMax, hV = 0, kV = 0, roots = [];
-    if (a !== 0) {
-      hV = -b / (2 * a);
-      kV = c - (b * b) / (4 * a);
-      xMin = hV - 5; xMax = hV + 5;
-      const disc = b * b - 4 * a * c;
-      if (disc >= 0) {
-        const sq = Math.sqrt(disc);
-        roots = [(-b - sq) / (2 * a), (-b + sq) / (2 * a)];
-        xMin = Math.min(xMin, Math.min(...roots) - 1);
-        xMax = Math.max(xMax, Math.max(...roots) + 1);
-      }
-    } else if (b !== 0) {
-      xMin = -5; xMax = 5;
-      roots = [-c / b];
-    } else {
-      xMin = -5; xMax = 5;
-    }
-
-    const f = (x) => a * x * x + b * x + c;
-    let yMin = Infinity, yMax = -Infinity;
-    const SAMPLES = 80;
-    for (let i = 0; i <= SAMPLES; i++) {
-      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
-      const y = f(x);
-      yMin = Math.min(yMin, y);
-      yMax = Math.max(yMax, y);
-    }
-    if (a === 0 && b === 0) { yMin = c - 5; yMax = c + 5; }
-    if (yMin === yMax) { yMin -= 5; yMax += 5; }
-    const yPad = (yMax - yMin) * 0.12;
-    yMin -= yPad; yMax += yPad;
-
-    const toPx = (x, y) => [((x - xMin) / (xMax - xMin)) * w, h - ((y - yMin) / (yMax - yMin)) * h];
-
-    polyCtx.strokeStyle = 'rgba(100,116,139,0.35)';
-    polyCtx.lineWidth = 1;
-    if (yMin < 0 && yMax > 0) {
-      const [, y0] = toPx(0, 0);
-      polyCtx.beginPath(); polyCtx.moveTo(0, y0); polyCtx.lineTo(w, y0); polyCtx.stroke();
-    }
-    if (xMin < 0 && xMax > 0) {
-      const [x0] = toPx(0, 0);
-      polyCtx.beginPath(); polyCtx.moveTo(x0, 0); polyCtx.lineTo(x0, h); polyCtx.stroke();
-    }
-
-    if (a !== 0) {
-      const [hx] = toPx(hV, 0);
-      polyCtx.save();
-      polyCtx.setLineDash([3, 4]);
-      polyCtx.strokeStyle = 'rgba(124,58,237,0.45)';
-      polyCtx.beginPath(); polyCtx.moveTo(hx, 0); polyCtx.lineTo(hx, h); polyCtx.stroke();
-      polyCtx.restore();
-    }
-
-    polyCtx.beginPath();
-    polyCtx.strokeStyle = '#2563EB';
-    polyCtx.lineWidth = 2.5;
-    for (let i = 0; i <= SAMPLES; i++) {
-      const x = xMin + ((xMax - xMin) * i) / SAMPLES;
-      const [px, py] = toPx(x, f(x));
-      i === 0 ? polyCtx.moveTo(px, py) : polyCtx.lineTo(px, py);
-    }
-    polyCtx.stroke();
-
-    polyCtx.fillStyle = '#EF4444';
-    roots.forEach((r) => {
-      const [px, py] = toPx(r, 0);
-      polyCtx.beginPath(); polyCtx.arc(px, py, 4, 0, Math.PI * 2); polyCtx.fill();
-    });
-
-    if (a !== 0) {
-      const [px, py] = toPx(hV, kV);
-      polyCtx.fillStyle = '#7C3AED';
-      polyCtx.beginPath(); polyCtx.arc(px, py, 4.5, 0, Math.PI * 2); polyCtx.fill();
-    }
-
-    const [py0x, py0y] = toPx(0, c);
-    if (py0x >= 0 && py0x <= w) {
-      polyCtx.fillStyle = '#16A34A';
-      polyCtx.beginPath(); polyCtx.arc(py0x, py0y, 4, 0, Math.PI * 2); polyCtx.fill();
-    }
-  }
-
-  let lastRepresented = null;
-
   function representFromInput() {
     if (!polyInputEl) return;
     const parsed = parsePolynomial(polyInputEl.value);
     if (parsed.error) {
       polyErrorEl.textContent = parsed.error;
       polyErrorEl.classList.add('is-visible');
-      polyResultEl.classList.remove('is-visible');
+      polyNoteEl.textContent = '';
       return;
     }
     polyErrorEl.classList.remove('is-visible');
     const { a, b, c } = parsed;
-    lastRepresented = { a, b, c };
-    polyResultEl.classList.add('is-visible');
-    requestAnimationFrame(() => drawPolyGraph(a, b, c));
-    polyInfoEl.innerHTML = buildPolyInfo(a, b, c);
-
     const isInt = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(c);
     const total = Math.abs(a) + Math.abs(b) + Math.abs(c);
-    if (isInt && total > 0 && total <= 12) {
+    if (!isInt) {
+      polyNoteEl.textContent = 'Usa coeficientes enteros para poder armarlo con fichas (por ejemplo 2x² + 3x − 1).';
+    } else if (total === 0) {
+      polyNoteEl.textContent = 'El polinomio es 0: no hay fichas que armar.';
+    } else if (total > 30) {
+      polyNoteEl.textContent = 'Son demasiadas fichas: usa coeficientes cuya suma (sin signos) sea 30 o menos.';
+    } else {
       tiles.forEach((t) => t.el.remove());
       tiles = [];
       clearSelection();
       if (a !== 0) for (let i = 0; i < Math.abs(a); i++) addTile('x2', Math.sign(a));
       if (b !== 0) for (let i = 0; i < Math.abs(b); i++) addTile('x', Math.sign(b));
       if (c !== 0) for (let i = 0; i < Math.abs(c); i++) addTile('1', Math.sign(c));
-      polyNoteEl.textContent = 'También se representó con fichas de álgebra en la mesa de arriba.';
-    } else if (!isInt) {
-      polyNoteEl.textContent = 'Los coeficientes no son enteros, así que no se muestran fichas — solo la gráfica.';
-    } else if (total > 12) {
-      polyNoteEl.textContent = 'Los coeficientes son muy grandes para mostrarlos con fichas — solo se muestra la gráfica.';
-    } else {
-      polyNoteEl.textContent = '';
+      arrange();
+      polyNoteEl.textContent = `Listo: la mesa muestra ${total} ficha${total === 1 ? '' : 's'}, agrupadas por tipo.`;
     }
   }
 
   if (polyBtn) polyBtn.addEventListener('click', representFromInput);
   if (polyInputEl) polyInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') representFromInput(); });
-  window.addEventListener('resize', () => {
-    if (lastRepresented && polyResultEl && polyResultEl.classList.contains('is-visible')) {
-      drawPolyGraph(lastRepresented.a, lastRepresented.b, lastRepresented.c);
-    }
-  });
 }
 
 /* ---------------------------------------------------------
    Laboratorio — graficador de f(x) = A·sen(B(x − C)) + D
 --------------------------------------------------------- */
+
+/* ---------------------------------------------------------
+   Analizador de expresiones g(x) (sin eval)
+--------------------------------------------------------- */
+function compileFunction(raw) {
+  let src = (raw || '').toLowerCase().replace(/\s+/g, '')
+    .replace(/−|–/g, '-').replace(/·|×/g, '*').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/,/g, '.');
+  if (!src) return { error: 'Escribe una función, por ejemplo x^2 − 3x.' };
+  const NAMES = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sqrt', 'cbrt', 'log2', 'sin', 'cos', 'tan', 'sen', 'exp', 'abs', 'log', 'ln', 'tg', 'pi', 'e', 'x'];
+  const ALIAS = { sen: 'sin', tg: 'tan' };
+  const FUNCS = {
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, sqrt: Math.sqrt, cbrt: Math.cbrt,
+    exp: Math.exp, abs: Math.abs, ln: Math.log, log: Math.log10, log2: Math.log2,
+  };
+  const toks = [];
+  for (let i = 0; i < src.length;) {
+    const ch = src[i];
+    const num = src.slice(i).match(/^(\d+\.?\d*|\.\d+)/);
+    if (num) { toks.push({ t: 'num', v: parseFloat(num[0]) }); i += num[0].length; continue; }
+    if ('+-*/^()'.includes(ch)) { toks.push({ t: ch }); i++; continue; }
+    const name = NAMES.find((n) => src.startsWith(n, i));
+    if (!name) return { error: `No entiendo «${src.slice(i, i + 6)}». Usa x, números, + − * / ^ y funciones como sen, cos, ln, sqrt.` };
+    const key = ALIAS[name] || name;
+    if (key === 'x') toks.push({ t: 'x' });
+    else if (key === 'pi') toks.push({ t: 'num', v: Math.PI });
+    else if (key === 'e') toks.push({ t: 'num', v: Math.E });
+    else toks.push({ t: 'fn', v: key });
+    i += name.length;
+  }
+  let p = 0;
+  const peek = () => (p < toks.length ? toks[p].t : null);
+  const fail = (m) => { throw new Error(m); };
+  function parseExpr() {
+    let l = parseTerm();
+    while (peek() === '+' || peek() === '-') {
+      const op = toks[p++].t; const r = parseTerm(); const a = l;
+      l = op === '+' ? (x) => a(x) + r(x) : (x) => a(x) - r(x);
+    }
+    return l;
+  }
+  function startsOperand() { const t = peek(); return t === 'num' || t === 'x' || t === 'fn' || t === '('; }
+  function parseTerm() {
+    let l = parseUnary();
+    for (;;) {
+      if (peek() === '*' || peek() === '/') {
+        const op = toks[p++].t; const r = parseUnary(); const a = l;
+        l = op === '*' ? (x) => a(x) * r(x) : (x) => a(x) / r(x);
+      } else if (startsOperand()) {
+        const r = parseUnary(); const a = l; l = (x) => a(x) * r(x);
+      } else break;
+    }
+    return l;
+  }
+  function parseUnary() {
+    if (peek() === '-') { p++; const f = parseUnary(); return (x) => -f(x); }
+    if (peek() === '+') { p++; return parseUnary(); }
+    return parsePower();
+  }
+  function parsePower() {
+    const base = parseAtom();
+    if (peek() === '^') { p++; const ex = parseUnary(); return (x) => Math.pow(base(x), ex(x)); }
+    return base;
+  }
+  function parseAtom() {
+    const tk = toks[p];
+    if (!tk) fail('La expresión está incompleta.');
+    if (tk.t === 'num') { p++; const v = tk.v; return () => v; }
+    if (tk.t === 'x') { p++; return (x) => x; }
+    if (tk.t === '(') {
+      p++; const f = parseExpr();
+      if (peek() !== ')') fail('Falta cerrar un paréntesis.');
+      p++; return f;
+    }
+    if (tk.t === 'fn') {
+      p++; const fn = FUNCS[tk.v];
+      let arg;
+      if (peek() === '(') { p++; arg = parseExpr(); if (peek() !== ')') fail('Falta cerrar un paréntesis.'); p++; }
+      else arg = parsePower();
+      return (x) => fn(arg(x));
+    }
+    return fail('Expresión no válida.');
+  }
+  try {
+    const f = parseExpr();
+    if (p < toks.length) fail('Sobra algo al final de la expresión.');
+    f(0.5);
+    return { fn: f, normalized: src };
+  } catch (e) {
+    return { error: e.message || 'No se pudo interpretar la función.' };
+  }
+}
+
 function initFunctionPlot() {
   const canvas = document.getElementById('functionPlot');
   if (!canvas) return;
@@ -2757,6 +2795,33 @@ function initFunctionPlot() {
   const zoomInBtn = document.getElementById('zoomIn');
   const zoomOutBtn = document.getElementById('zoomOut');
   const zoomResetBtn = document.getElementById('zoomReset');
+  const fnInput = document.getElementById('fnInput');
+  const fnApply = document.getElementById('fnApply');
+  const fnError = document.getElementById('fnError');
+  const chips = document.querySelectorAll('.fn-chip');
+
+  // función base g(x); la gráfica es f(x) = A·g(B(x − C)) + D
+  let base = compileFunction('sen(x)');
+  let baseKey = 'sin';
+  const keyOf = (n) => (/^(sin|sen)\(x\)$/.test(n) ? 'sin' : /^cos\(x\)$/.test(n) ? 'cos' : '');
+
+  function applyBase(text, resetSliders) {
+    const res = compileFunction(text);
+    if (res.error) {
+      fnError.textContent = res.error;
+      fnError.classList.add('is-visible');
+      return;
+    }
+    fnError.classList.remove('is-visible');
+    base = res;
+    baseKey = keyOf(res.normalized);
+    chips.forEach((c) => c.classList.toggle('is-active', compileFunction(c.dataset.expr).normalized === res.normalized));
+    if (resetSliders) {
+      sliderA.value = baseKey ? 2 : 1;
+      sliderB.value = 1; sliderC.value = 0; sliderD.value = 0;
+    }
+    draw();
+  }
 
   // Viewport tipo GeoGebra: centro del plano (cx, cy) en unidades,
   // y escala en píxeles por unidad. El pan/zoom solo tocan esto,
@@ -2882,11 +2947,11 @@ function initFunctionPlot() {
     ctx.textAlign = 'left';
     ctx.fillText('0', axisY + 6, axisX + 14);
 
-    // líneas guía de amplitud (D ± A)
+    // líneas guía de amplitud (D ± A), solo para seno y coseno
     ctx.strokeStyle = '#FDBA74';
     ctx.lineWidth = 1.2;
     ctx.setLineDash([5, 5]);
-    [D + A, D - A].forEach((yLevel) => {
+    (baseKey ? [D + A, D - A] : []).forEach((yLevel) => {
       const [, py] = toPx(0, yLevel);
       if (py >= 0 && py <= h) {
         ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
@@ -2894,18 +2959,23 @@ function initFunctionPlot() {
     });
     ctx.setLineDash([]);
 
-    // curva seno
+    // curva f(x) = A·g(B(x − C)) + D
     ctx.beginPath();
     ctx.strokeStyle = '#2563EB';
     ctx.lineWidth = 3;
     let started = false;
+    let lastPy = 0;
     for (let px = 0; px <= w; px++) {
       const [x] = toWorld(px, 0);
-      const y = A * Math.sin(B * (x - C)) + D;
+      let y;
+      try { y = A * base.fn(B * (x - C)) + D; } catch (e) { y = NaN; }
+      if (!Number.isFinite(y)) { started = false; continue; }
       const [, py] = toPx(x, y);
       if (py < -50 || py > h + 50) { started = false; continue; }
+      if (started && Math.abs(py - lastPy) > h * 0.8) started = false;
       if (!started) { ctx.moveTo(px, py); started = true; }
       else ctx.lineTo(px, py);
+      lastPy = py;
     }
     ctx.stroke();
 
@@ -2918,8 +2988,15 @@ function initFunctionPlot() {
       ctx.fill();
     }
 
-    const period = B !== 0 ? (2 * Math.PI / Math.abs(B)).toFixed(2) : '∞';
-    readout.textContent = `Amplitud: ${A} · periodo: ${period} · rango de valores: [${(D - A).toFixed(1)}, ${(D + A).toFixed(1)}] · el punto verde marca el corrimiento de fase en (${C}, ${D}).`;
+    const parts = [
+      `A = ${A}: ${A === 0 ? 'aplana la gráfica' : (Math.abs(A) === 1 ? 'sin estirar' : `estira ${Math.abs(A)}× en vertical`)}${A < 0 ? ' y la refleja respecto al eje x' : ''}`,
+      `B = ${B}: ${B === 0 ? 'la vuelve constante' : (Math.abs(B) === 1 ? 'sin cambio horizontal' : `${Math.abs(B) > 1 ? 'comprime' : 'estira'} ${Math.abs(B) > 1 ? Math.abs(B) : (1 / Math.abs(B)).toFixed(2)}× en horizontal`)}${B < 0 ? ' y la refleja respecto al eje y' : ''}`,
+      `C = ${C}: se desplaza ${C >= 0 ? 'a la derecha' : 'a la izquierda'}`,
+      `D = ${D}: se desplaza ${D >= 0 ? 'hacia arriba' : 'hacia abajo'}`,
+    ];
+    let extra = '';
+    if (baseKey && B !== 0) extra = ` Periodo: ${(2 * Math.PI / Math.abs(B)).toFixed(2)} · rango: [${(D - Math.abs(A)).toFixed(1)}, ${(D + Math.abs(A)).toFixed(1)}].`;
+    readout.textContent = `${parts.join(' · ')}. El punto verde marca dónde queda el origen de g: (${C}, ${D}).${extra}`;
   }
 
   function drawArrow(x, y, angleDeg) {
@@ -3022,6 +3099,13 @@ function initFunctionPlot() {
   });
 
   [sliderA, sliderB, sliderC, sliderD].forEach((s) => s.addEventListener('input', draw));
+  fnApply?.addEventListener('click', () => applyBase(fnInput.value, true));
+  fnInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyBase(fnInput.value, true); });
+  chips.forEach((c) => c.addEventListener('click', () => {
+    fnInput.value = c.dataset.expr;
+    applyBase(c.dataset.expr, true);
+  }));
+  chips.forEach((c) => c.classList.toggle('is-active', compileFunction(c.dataset.expr).normalized === base.normalized));
   window.addEventListener('resize', resize);
   resize();
 }
