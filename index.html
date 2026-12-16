@@ -2386,8 +2386,102 @@ function initAlgebraTiles() {
     if (dragMode === 'tiles') {
       selected.forEach((id) => { const t = findTile(id); if (t) t.el.style.zIndex = 2; });
     }
+    const movedIds = [...dragOrigins.keys()];
     dragMode = null;
     annihilate();
+    settle(movedIds);
+  }
+
+  // ------------------------------------------------------------
+  // imán: al soltar, las fichas se pegan por el borde a las que están
+  // cerca (lado a lado o una debajo de otra), se alinean y nunca quedan
+  // superpuestas, sin depender del pulso del usuario
+  // ------------------------------------------------------------
+  function settle(ids) {
+    const SNAP = 22, TOL = 2;
+    const rc = (t) => {
+      const l = parseFloat(t.el.style.left), tp = parseFloat(t.el.style.top);
+      const w = parseFloat(t.el.style.width), h = parseFloat(t.el.style.height);
+      return { l, t: tp, w, h, r: l + w, b: tp + h };
+    };
+    const moved = tiles.filter((t) => ids.includes(t.id));
+    const fixed = tiles.filter((t) => !ids.includes(t.id));
+    if (!moved.length) return;
+    let dx = 0, dy = 0;
+    const shiftAll = (ax, ay) => {
+      dx += ax; dy += ay;
+      moved.forEach((t) => {
+        t.el.style.left = `${parseFloat(t.el.style.left) + ax}px`;
+        t.el.style.top = `${parseFloat(t.el.style.top) + ay}px`;
+      });
+    };
+    const gap = (a1, a2, b1, b2) => Math.max(b1 - a2, a1 - b2); // <0 si se solapan
+
+    // 1) pegar por los lados
+    let bestX = null, bestY = null;
+    moved.forEach((m) => fixed.forEach((f) => {
+      const a = rc(m), b = rc(f);
+      if (gap(a.t, a.b, b.t, b.b) < SNAP) {
+        [b.r - a.l, b.l - a.r].forEach((c) => { if (Math.abs(c) < SNAP && (bestX === null || Math.abs(c) < Math.abs(bestX))) bestX = c; });
+      }
+      if (gap(a.l, a.r, b.l, b.r) < SNAP) {
+        [b.b - a.t, b.t - a.b].forEach((c) => { if (Math.abs(c) < SNAP && (bestY === null || Math.abs(c) < Math.abs(bestY))) bestY = c; });
+      }
+    }));
+    shiftAll(bestX || 0, bestY || 0);
+
+    // 2) alinear bordes de fichas que quedaron pegadas
+    const align = () => {
+    let alignY = null, alignX = null;
+      moved.forEach((m) => fixed.forEach((f) => {
+        const a = rc(m), b = rc(f);
+        const sideBySide = Math.abs(a.l - b.r) < TOL + 1 || Math.abs(a.r - b.l) < TOL + 1;
+        const stacked = Math.abs(a.t - b.b) < TOL + 1 || Math.abs(a.b - b.t) < TOL + 1;
+        if (sideBySide && gap(a.t, a.b, b.t, b.b) < 0) {
+          [b.t - a.t, b.b - a.b].forEach((c) => { if (Math.abs(c) < SNAP && (alignY === null || Math.abs(c) < Math.abs(alignY))) alignY = c; });
+        }
+        if (stacked && gap(a.l, a.r, b.l, b.r) < 0) {
+          [b.l - a.l, b.r - a.r].forEach((c) => { if (Math.abs(c) < SNAP && (alignX === null || Math.abs(c) < Math.abs(alignX))) alignX = c; });
+        }
+      }));
+      shiftAll(alignX || 0, alignY || 0);
+    };
+    align();
+
+    // 3) si aún se superponen, empujar el grupo hasta el borde libre más cercano
+    for (let k = 0; k < 8; k++) {
+      let push = null;
+      moved.forEach((m) => fixed.forEach((f) => {
+        const a = rc(m), b = rc(f);
+        const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+        const oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+        if (ox > TOL && oy > TOL) {
+          [[b.r - a.l, 0], [b.l - a.r, 0], [0, b.b - a.t], [0, b.t - a.b]].forEach((c) => {
+            const d = Math.abs(c[0]) + Math.abs(c[1]);
+            if (!push || d < push.d) push = { d, x: c[0], y: c[1] };
+          });
+        }
+      }));
+      if (!push) break;
+      shiftAll(push.x, push.y);
+    }
+
+    align();
+
+    // 4) mantener todo el grupo dentro de la mesa por arriba y por la izquierda
+    let minL = Infinity, minT = Infinity;
+    moved.forEach((t) => { const a = rc(t); minL = Math.min(minL, a.l); minT = Math.min(minT, a.t); });
+    if (minL < 0 || minT < 0) shiftAll(minL < 0 ? -minL : 0, minT < 0 ? -minT : 0);
+
+    if (dx || dy) {
+      moved.forEach((t) => {
+        t.el.style.transition = 'left 0.14s ease, top 0.14s ease';
+        setTimeout(() => { t.el.style.transition = ''; }, 180);
+      });
+    }
+    let bottom = 0;
+    tiles.forEach((t) => { bottom = Math.max(bottom, rc(t).b); });
+    canvas.style.minHeight = `${Math.max(460, bottom + 20)}px`;
   }
 
   // una ficha positiva y una negativa del mismo tipo que se superponen
@@ -2620,6 +2714,7 @@ function initAlgebraTiles() {
     t.el.style.left = `${Math.max(0, Math.min(canvas.clientWidth - h, nl))}px`;
     t.el.style.top = `${Math.max(0, Math.min(canvas.clientHeight - w, nt))}px`;
     annihilate();
+    settle([t.id]);
   }
   function rotateSelection() {
     tiles.filter((t) => selected.has(t.id)).forEach(rotateTile);
