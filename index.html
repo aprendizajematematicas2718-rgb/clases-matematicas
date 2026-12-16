@@ -846,7 +846,16 @@ body.nav-open { overflow: hidden; }
 }
 
 .lab-panel.hidden { display: none; }
-.lab-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.lab-panel-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+@media (min-width: 640px) {
+  .lab-panel-head { flex-direction: row; justify-content: space-between; gap: 16px; }
+}
+.lab-panel-card { overflow-anchor: none; }
+#functionReadout { min-height: 11em; }
+#panel-geometria .lab-panel-head h3 { font-size: 1.1rem; min-height: 2.8em; overflow-wrap: anywhere; }
+@media (min-width: 640px) { #panel-geometria .lab-panel-head h3 { font-size: 1.3rem; min-height: 1.5em; } }
+@media (min-width: 640px) { #functionReadout { min-height: 6.5em; } }
+@media (max-width: 639px) { .tile-select-hint { display: none; } }
 .lab-panel-head h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; }
 .lab-panel-head p { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 
@@ -1826,7 +1835,7 @@ body.nav-open { overflow: hidden; }
             <div class="lab-panel-head">
               <div>
                 <h3>Fichas de álgebra</h3>
-                <p>Toca una ficha de la paleta para añadirla a la mesa y arrástrala para acomodarla. Selecciónala para girarla o quitarla con los botones de abajo. Intenta representar (x + 2)(x + 1) usando 1 ficha x², 3 fichas x y 2 fichas 1.</p>
+                <p>Arma expresiones con fichas. Prueba (x + 2)(x + 1).</p>
               </div>
               <div class="tile-actions"><button type="button" id="arrangeTiles" class="link-btn">Ordenar fichas</button><button type="button" id="clearTiles" class="link-btn">Vaciar mesa</button></div>
             </div>
@@ -1858,7 +1867,7 @@ body.nav-open { overflow: hidden; }
 
             <div id="tileCanvas" class="manip-grid tile-grid"></div>
             <p class="lab-panel-foot">Expresión actual: <strong id="tileExpression">0</strong></p>
-            <p class="tile-select-hint">Toca una ficha para seleccionarla; arrastra sobre la mesa para seleccionar varias (o usa Shift/Ctrl + clic) y muévelas juntas. Doble clic en una ficha la gira. Teclas: R gira, Supr quita. Las fichas x, y y xy se pueden girar.</p>
+            <p class="tile-select-hint">Doble clic gira una ficha · R gira · Supr quita · arrastra sobre la mesa para seleccionar varias.</p>
 
             <div class="poly-tool">
               <p class="poly-tool-label">Escribe un polinomio (grado máximo 2, con x e y) y se arma con fichas</p>
