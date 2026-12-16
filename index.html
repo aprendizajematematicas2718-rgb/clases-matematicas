@@ -32,7 +32,7 @@
   --paper: #FFFFFF;
   --paper-soft: #FAFAF9;
 
-  --font-display: 'Fraunces', serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Manrope', sans-serif;
 
   --wrap: 1180px;
@@ -1091,7 +1091,7 @@ body.nav-open { overflow: hidden; }
 /* ================================================================
    TRAYECTORIA
    ================================================================ */
-.trajectory { padding: 72px 0 140px; overflow: hidden; }
+.trajectory { padding: 72px 0 40px; overflow: hidden; }
 .trajectory-bg {
   position: absolute;
   top: 50%; right: -4%;
@@ -1130,6 +1130,8 @@ body.nav-open { overflow: hidden; }
 .traj-role {
   font-family: var(--font-display);
   font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 72;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   grid-column: 2 / -1;
 }
@@ -1166,7 +1168,7 @@ body.nav-open { overflow: hidden; }
 /* ================================================================
    DATOS RÁPIDOS — antes de Contacto
    ================================================================ */
-.facts { padding: 90px 0 0; }
+.facts { padding: 40px 0 0; }
 .facts-grid {
   display: grid;
   gap: 1px;
