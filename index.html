@@ -968,8 +968,16 @@ body.nav-open { overflow: hidden; }
 .tile-x-neg { background: #fff; border: 2px solid var(--red); }
 .tile-1-pos { background: var(--green); }
 .tile-1-neg { background: #fff; border: 2px solid var(--red); }
+.tile-y2-pos { background: var(--orange); }
+.tile-y-pos { background: var(--teal, #0891B2); }
+.tile-xy-pos { background: #334155; }
+.tile-y2-neg, .tile-y-neg, .tile-xy-neg { background: #fff; border: 2px solid var(--red); }
+.tile-toolbar { display: flex; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.tile-tool-btn { padding: 8px 16px; border-radius: 10px; border: 1px solid var(--hairline); background: #fff; font-family: var(--font-body); font-weight: 700; font-size: 0.84rem; color: var(--ink-soft); cursor: pointer; transition: all 0.15s ease; }
+.tile-tool-btn:hover { border-color: var(--blue); color: var(--blue); }
+.tile-tool-danger:hover { border-color: var(--red); color: var(--red); }
 
-.tile-grid { height: 320px; }
+.tile-grid { height: 460px; }
 .algebra-tile {
   position: absolute;
   cursor: grab;
@@ -1811,7 +1819,7 @@ body.nav-open { overflow: hidden; }
             <div class="lab-panel-head">
               <div>
                 <h3>Fichas de álgebra</h3>
-                <p>Toca una ficha de la paleta para añadirla a la mesa, arrástrala para acomodarla, y toca la × para quitarla. Intenta representar (x + 2)(x + 1) usando 1 ficha x², 3 fichas x y 2 fichas 1.</p>
+                <p>Toca una ficha de la paleta para añadirla a la mesa y arrástrala para acomodarla. Selecciónala para girarla o quitarla con los botones de abajo. Intenta representar (x + 2)(x + 1) usando 1 ficha x², 3 fichas x y 2 fichas 1.</p>
               </div>
               <div class="tile-actions"><button type="button" id="arrangeTiles" class="link-btn">Ordenar fichas</button><button type="button" id="clearTiles" class="link-btn">Vaciar mesa</button></div>
             </div>
@@ -1819,20 +1827,31 @@ body.nav-open { overflow: hidden; }
             <div class="tile-palette" role="group" aria-label="Paleta de fichas">
               <button type="button" class="tile-swatch" data-type="x2" data-sign="1"><span class="tile-swatch-box tile-x2-pos"></span>+x²</button>
               <button type="button" class="tile-swatch" data-type="x2" data-sign="-1"><span class="tile-swatch-box tile-x2-neg"></span>−x²</button>
+              <button type="button" class="tile-swatch" data-type="xy" data-sign="1"><span class="tile-swatch-box tile-xy-pos"></span>+xy</button>
+              <button type="button" class="tile-swatch" data-type="xy" data-sign="-1"><span class="tile-swatch-box tile-xy-neg"></span>−xy</button>
+              <button type="button" class="tile-swatch" data-type="y2" data-sign="1"><span class="tile-swatch-box tile-y2-pos"></span>+y²</button>
+              <button type="button" class="tile-swatch" data-type="y2" data-sign="-1"><span class="tile-swatch-box tile-y2-neg"></span>−y²</button>
               <button type="button" class="tile-swatch" data-type="x" data-sign="1"><span class="tile-swatch-box tile-x-pos"></span>+x</button>
               <button type="button" class="tile-swatch" data-type="x" data-sign="-1"><span class="tile-swatch-box tile-x-neg"></span>−x</button>
+              <button type="button" class="tile-swatch" data-type="y" data-sign="1"><span class="tile-swatch-box tile-y-pos"></span>+y</button>
+              <button type="button" class="tile-swatch" data-type="y" data-sign="-1"><span class="tile-swatch-box tile-y-neg"></span>−y</button>
               <button type="button" class="tile-swatch" data-type="1" data-sign="1"><span class="tile-swatch-box tile-1-pos"></span>+1</button>
               <button type="button" class="tile-swatch" data-type="1" data-sign="-1"><span class="tile-swatch-box tile-1-neg"></span>−1</button>
             </div>
 
+            <div class="tile-toolbar" role="group" aria-label="Acciones sobre las fichas seleccionadas">
+              <button type="button" id="rotateTiles" class="tile-tool-btn" title="Girar 90° (tecla R)">⟳ Girar selección</button>
+              <button type="button" id="removeTiles" class="tile-tool-btn tile-tool-danger" title="Quitar (tecla Supr)">Quitar selección</button>
+            </div>
+
             <div id="tileCanvas" class="manip-grid tile-grid"></div>
             <p class="lab-panel-foot">Expresión actual: <strong id="tileExpression">0</strong></p>
-            <p class="tile-select-hint">Arrastra sobre la mesa para seleccionar varias fichas a la vez (o usa Shift/Ctrl + clic) y muévelas juntas.</p>
+            <p class="tile-select-hint">Toca una ficha para seleccionarla; arrastra sobre la mesa para seleccionar varias (o usa Shift/Ctrl + clic) y muévelas juntas. Doble clic en una ficha la gira. Teclas: R gira, Supr quita. Las fichas x, y y xy se pueden girar.</p>
 
             <div class="poly-tool">
-              <p class="poly-tool-label">Escribe un polinomio (grado máximo 2) y se arma con fichas</p>
+              <p class="poly-tool-label">Escribe un polinomio (grado máximo 2, con x e y) y se arma con fichas</p>
               <div class="poly-input-row">
-                <input type="text" id="polyInput" class="poly-input" placeholder="Ej: 2x² + 3x − 1" inputmode="text" autocomplete="off">
+                <input type="text" id="polyInput" class="poly-input" placeholder="Ej: 2x² + 3xy − y² + 4" inputmode="text" autocomplete="off">
                 <button type="button" id="polyRepresent" class="poly-btn">Armar con fichas</button>
               </div>
               <p class="poly-error" id="polyError"></p>
@@ -2259,10 +2278,16 @@ function initAlgebraTiles() {
   if (!canvas) return;
 
   const TILE_SPECS = {
-    x2: { w: 64, h: 64, posColor: '#2563EB', label: 'x²' },
-    x: { w: 64, h: 22, posColor: '#7C3AED', label: 'x' },
-    1: { w: 22, h: 22, posColor: '#16A34A', label: '1' },
+    // unidad = 30 px; x = 3 unidades; y = 2 unidades (lado de cada ficha = longitud de la variable)
+    x2: { w: 90, h: 90, posColor: '#2563EB', label: 'x²' },
+    xy: { w: 90, h: 60, posColor: '#334155', label: 'xy' },
+    y2: { w: 60, h: 60, posColor: '#F97316', label: 'y²' },
+    x: { w: 90, h: 30, posColor: '#7C3AED', label: 'x' },
+    y: { w: 60, h: 30, posColor: '#0891B2', label: 'y' },
+    1: { w: 30, h: 30, posColor: '#16A34A', label: '1' },
   };
+  const TILE_ORDER = ['x2', 'xy', 'y2', 'x', 'y', '1'];
+  const TILE_LANE_Y = { x2: 14, xy: 124, y2: 194, x: 264, y: 304, 1: 344 };
 
   let tiles = [];
   let counter = 0;
@@ -2461,13 +2486,12 @@ function initAlgebraTiles() {
   });
 
   function updateExpression() {
-    const counts = { x2: 0, x: 0, 1: 0 };
+    const counts = { x2: 0, xy: 0, y2: 0, x: 0, y: 0, 1: 0 };
     tiles.forEach((t) => { counts[t.type] += t.sign; });
+    const UNITS = { x2: 'x²', xy: 'xy', y2: 'y²', x: 'x', y: 'y', 1: '' };
 
     const parts = [];
-    if (counts.x2 !== 0) parts.push(formatTerm(counts.x2, 'x²'));
-    if (counts.x !== 0) parts.push(formatTerm(counts.x, 'x'));
-    if (counts[1] !== 0) parts.push(formatTerm(counts[1], ''));
+    TILE_ORDER.forEach((k) => { if (counts[k] !== 0) parts.push(formatTerm(counts[k], UNITS[k])); });
 
     if (!parts.length) { expressionOut.textContent = '0'; return; }
 
@@ -2475,7 +2499,7 @@ function initAlgebraTiles() {
     for (let i = 1; i < parts.length; i++) {
       text += parts[i].startsWith('-') ? ` − ${parts[i].slice(1)}` : ` + ${parts[i]}`;
     }
-    expressionOut.textContent = text;
+    expressionOut.textContent = text.replace(/^-/, '−');
   }
 
   function formatTerm(value, unit) {
@@ -2486,6 +2510,36 @@ function initAlgebraTiles() {
     return `${sign}${abs}${unit}`;
   }
 
+  function applyDims(t) {
+    const spec = TILE_SPECS[t.type];
+    t.el.style.width = `${t.rot ? spec.h : spec.w}px`;
+    t.el.style.height = `${t.rot ? spec.w : spec.h}px`;
+  }
+
+  // gira 90° una ficha rectangular (x, y, xy) manteniendo su centro
+  function rotateTile(t) {
+    const spec = TILE_SPECS[t.type];
+    if (spec.w === spec.h) return;
+    const w = parseFloat(t.el.style.width), h = parseFloat(t.el.style.height);
+    const left = parseFloat(t.el.style.left), top = parseFloat(t.el.style.top);
+    t.rot = !t.rot;
+    applyDims(t);
+    const nl = left + (w - h) / 2, nt = top + (h - w) / 2;
+    t.el.style.left = `${Math.max(0, Math.min(canvas.clientWidth - h, nl))}px`;
+    t.el.style.top = `${Math.max(0, Math.min(canvas.clientHeight - w, nt))}px`;
+    annihilate();
+  }
+  function rotateSelection() {
+    tiles.filter((t) => selected.has(t.id)).forEach(rotateTile);
+  }
+  function removeSelection() {
+    if (!selected.size) return;
+    tiles.filter((t) => selected.has(t.id)).forEach((t) => t.el.remove());
+    tiles = tiles.filter((t) => !selected.has(t.id));
+    selected.clear();
+    updateExpression();
+  }
+
   function addTile(type, sign) {
     const spec = TILE_SPECS[type];
     const id = `tile-${counter++}`;
@@ -2494,7 +2548,7 @@ function initAlgebraTiles() {
     el.dataset.id = id;
     el.style.width = `${spec.w}px`;
     el.style.height = `${spec.h}px`;
-    el.style.fontSize = spec.h <= 22 ? '11px' : '15px';
+    el.style.fontSize = spec.h <= 30 ? '15px' : '22px';
 
     if (sign > 0) {
       el.style.background = spec.posColor;
@@ -2506,42 +2560,25 @@ function initAlgebraTiles() {
       el.textContent = `-${spec.label || '1'}`;
     }
 
-    // ubicación ordenada: cada tipo de ficha tiene su propia fila (x², x, 1)
+    // ubicación ordenada: cada tipo de ficha tiene su propia fila
     // y se ocupa el primer hueco libre de izquierda a derecha
     const cw = canvas.clientWidth || 300;
-    const LANE_Y = { x2: 14, x: 100, 1: 176 };
-    const GAP = type === '1' ? 8 : 10;
+    const GAP = 10;
     const cols = Math.max(1, Math.floor((cw - 28 + GAP) / (spec.w + GAP)));
     const overlaps = (x, y) => tiles.some((t) => {
       const tx = parseFloat(t.el.style.left), ty = parseFloat(t.el.style.top);
       const tw = parseFloat(t.el.style.width), th = parseFloat(t.el.style.height);
       return x < tx + tw + 2 && x + spec.w + 2 > tx && y < ty + th + 2 && y + spec.h + 2 > ty;
     });
-    let startX = 14, startY = LANE_Y[type];
-    search: for (let r = 0; r < 12; r++) {
+    let startX = 14, startY = TILE_LANE_Y[type];
+    search: for (let r = 0; r < 14; r++) {
       for (let c = 0; c < cols; c++) {
-        const x = 14 + c * (spec.w + GAP), y = LANE_Y[type] + r * (spec.h + GAP);
+        const x = 14 + c * (spec.w + GAP), y = TILE_LANE_Y[type] + r * (spec.h + GAP);
         if (!overlaps(x, y)) { startX = x; startY = y; break search; }
       }
     }
     el.style.left = `${startX}px`;
     el.style.top = `${startY}px`;
-
-    const removeBtn = document.createElement('span');
-    removeBtn.className = 'algebra-tile-remove';
-    removeBtn.textContent = '×';
-    removeBtn.setAttribute('role', 'button');
-    removeBtn.setAttribute('aria-label', 'Quitar ficha');
-    removeBtn.addEventListener('mousedown', (e) => e.stopPropagation());
-    removeBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
-    removeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      selected.delete(id);
-      tiles = tiles.filter((t) => t.id !== id);
-      el.remove();
-      updateExpression();
-    });
-    el.appendChild(removeBtn);
 
     el.addEventListener('mousedown', (e) => {
       e.stopPropagation();
@@ -2552,30 +2589,45 @@ function initAlgebraTiles() {
       const t = e.touches[0];
       startTileDrag(id, t.clientX, t.clientY, false);
     }, { passive: true });
+    el.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      const t = findTile(id);
+      if (t) rotateTile(t);
+    });
 
     canvas.appendChild(el);
-    tiles.push({ id, type, sign, el });
+    tiles.push({ id, type, sign, el, rot: false });
     updateExpression();
   }
 
   // acomoda todas las fichas por tipo (x², x, 1), positivas primero
   function arrange() {
     const cw = canvas.clientWidth || 300;
+    const gap = 10;
     let y = 14;
-    ['x2', 'x', '1'].forEach((type) => {
+    TILE_ORDER.forEach((type) => {
       const spec = TILE_SPECS[type];
       const group = tiles.filter((t) => t.type === type).sort((p, q) => q.sign - p.sign);
       if (!group.length) return;
-      const gap = type === '1' ? 8 : 10;
       const cols = Math.max(1, Math.floor((cw - 28 + gap) / (spec.w + gap)));
       group.forEach((t, i) => {
+        t.rot = false;
+        applyDims(t);
         t.el.style.left = `${14 + (i % cols) * (spec.w + gap)}px`;
         t.el.style.top = `${y + Math.floor(i / cols) * (spec.h + gap)}px`;
       });
       y += Math.ceil(group.length / cols) * (spec.h + gap) + 8;
     });
-    canvas.style.minHeight = `${Math.max(320, y + 10)}px`;
+    canvas.style.minHeight = `${Math.max(460, y + 10)}px`;
   }
+  document.getElementById('rotateTiles')?.addEventListener('click', rotateSelection);
+  document.getElementById('removeTiles')?.addEventListener('click', removeSelection);
+  window.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || !selected.size) return;
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rotateSelection(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeSelection(); }
+  });
   const arrangeBtn = document.getElementById('arrangeTiles');
   if (arrangeBtn) arrangeBtn.addEventListener('click', arrange);
 
@@ -2622,29 +2674,34 @@ function initAlgebraTiles() {
 
   function parsePolynomial(raw) {
     let s = (raw || '').trim();
-    if (!s) return { error: 'Escribe un polinomio, por ejemplo 2x² + 3x − 1.' };
-    s = s.toLowerCase().replace(/\s+/g, '').replace(/²/g, '^2').replace(/−/g, '-').replace(/·/g, '');
+    const FORMAT = 'No se pudo interpretar. Usa términos como 2x², 3xy, −y², 4x, y o un número.';
+    if (!s) return { error: 'Escribe un polinomio, por ejemplo 2x² + 3xy − y² + 4.' };
+    s = s.toLowerCase().replace(/\s+/g, '').replace(/²/g, '^2').replace(/−/g, '-').replace(/·|\*/g, '');
     const badExp = s.match(/\^(\d+)/g);
     if (badExp && badExp.some((m) => m !== '^2')) {
-      return { error: 'Solo se admite hasta grado 2 (términos con x²).' };
+      return { error: 'Solo se admite hasta grado 2 (términos como x², xy o y²).' };
     }
-    if (!/^[+-]?[0-9x^.]+([+-][0-9x^.]+)*$/.test(s)) {
-      return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
-    }
+    if (!/^[+-]?[0-9xy^.]+([+-][0-9xy^.]+)*$/.test(s)) return { error: FORMAT };
     const terms = s.match(/[+-]?[^+-]+/g) || [];
-    let a = 0, b = 0, c = 0;
+    const counts = { x2: 0, xy: 0, y2: 0, x: 0, y: 0, 1: 0 };
     for (const term of terms) {
-      if (term.includes('x^2')) {
-        a += parseCoef(term.replace('x^2', ''));
-      } else if (term.includes('x')) {
-        b += parseCoef(term.replace('x', ''));
-      } else {
-        const n = parseFloat(term);
-        if (Number.isNaN(n)) return { error: 'No se pudo interpretar el polinomio. Usa el formato ax² + bx + c.' };
-        c += n;
-      }
+      const m = term.match(/^([+-]?)(\d*\.?\d*)((?:[xy](?:\^2)?)*)$/);
+      if (!m) return { error: FORMAT };
+      const [, sg, num, vars] = m;
+      if (!vars && num === '') return { error: FORMAT };
+      let coef = num === '' ? 1 : parseFloat(num);
+      if (Number.isNaN(coef)) return { error: FORMAT };
+      if (sg === '-') coef = -coef;
+      let dx = 0, dy = 0;
+      (vars.match(/[xy](?:\^2)?/g) || []).forEach((v) => {
+        const p = v.includes('^2') ? 2 : 1;
+        if (v[0] === 'x') dx += p; else dy += p;
+      });
+      if (dx + dy > 2) return { error: 'Solo se admite hasta grado 2 (términos como x², xy o y²).' };
+      const key = dx === 2 ? 'x2' : dy === 2 ? 'y2' : (dx === 1 && dy === 1) ? 'xy' : dx === 1 ? 'x' : dy === 1 ? 'y' : '1';
+      counts[key] += coef;
     }
-    return { a, b, c };
+    return { counts };
   }
 
   function fmtNum(n) {
@@ -2662,11 +2719,12 @@ function initAlgebraTiles() {
       return;
     }
     polyErrorEl.classList.remove('is-visible');
-    const { a, b, c } = parsed;
-    const isInt = Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(c);
-    const total = Math.abs(a) + Math.abs(b) + Math.abs(c);
+    const { counts } = parsed;
+    const vals = TILE_ORDER.map((k) => counts[k]);
+    const isInt = vals.every(Number.isInteger);
+    const total = vals.reduce((acc, v) => acc + Math.abs(v), 0);
     if (!isInt) {
-      polyNoteEl.textContent = 'Usa coeficientes enteros para poder armarlo con fichas (por ejemplo 2x² + 3x − 1).';
+      polyNoteEl.textContent = 'Usa coeficientes enteros para poder armarlo con fichas (por ejemplo 2x² + 3xy − 1).';
     } else if (total === 0) {
       polyNoteEl.textContent = 'El polinomio es 0: no hay fichas que armar.';
     } else if (total > 30) {
@@ -2675,9 +2733,10 @@ function initAlgebraTiles() {
       tiles.forEach((t) => t.el.remove());
       tiles = [];
       clearSelection();
-      if (a !== 0) for (let i = 0; i < Math.abs(a); i++) addTile('x2', Math.sign(a));
-      if (b !== 0) for (let i = 0; i < Math.abs(b); i++) addTile('x', Math.sign(b));
-      if (c !== 0) for (let i = 0; i < Math.abs(c); i++) addTile('1', Math.sign(c));
+      TILE_ORDER.forEach((k) => {
+        const v = counts[k];
+        for (let i = 0; i < Math.abs(v); i++) addTile(k, Math.sign(v));
+      });
       arrange();
       polyNoteEl.textContent = `Listo: la mesa muestra ${total} ficha${total === 1 ? '' : 's'}, agrupadas por tipo.`;
     }
