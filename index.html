@@ -969,6 +969,14 @@ body.nav-open { overflow: hidden; }
 .tile-y-pos { background: #009EA6; }
 .tile-1-pos { background: #F28C1B; }
 .tile-x2-neg, .tile-xy-neg, .tile-y2-neg, .tile-x-neg, .tile-y-neg, .tile-1-neg { background: #CD0E66; }
+.tile-size-row { display: grid; grid-template-columns: 1fr; gap: 14px 24px; margin: 0 0 14px; }
+@media (min-width: 560px) { .tile-size-row { grid-template-columns: 1fr 1fr; } }
+.tile-size-label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
+.tile-size-label input { width: 100%; margin-top: 8px; }
+.tile-size-x { color: #22AB24; font-size: 1.05rem; }
+.tile-size-y { color: #009EA6; font-size: 1.05rem; }
+#sizeX { accent-color: #22AB24; }
+#sizeY { accent-color: #009EA6; }
 .tile-toolbar { display: flex; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
 .tile-tool-btn { padding: 8px 16px; border-radius: 10px; border: 1px solid var(--hairline); background: #fff; font-family: var(--font-body); font-weight: 700; font-size: 0.84rem; color: var(--ink-soft); cursor: pointer; transition: all 0.15s ease; }
 .tile-tool-btn:hover { border-color: var(--blue); color: var(--blue); }
@@ -1843,6 +1851,11 @@ body.nav-open { overflow: hidden; }
               <button type="button" id="removeTiles" class="tile-tool-btn tile-tool-danger" title="Quitar (tecla Supr)">Quitar selección</button>
             </div>
 
+            <div class="tile-size-row" role="group" aria-label="Tamaño de las fichas">
+              <label class="tile-size-label"><span><strong class="tile-size-x">x</strong> — longitud: <output id="sizeXOut">3</output> unidades</span><input type="range" id="sizeX" min="40" max="150" step="5" value="90"></label>
+              <label class="tile-size-label"><span><strong class="tile-size-y">y</strong> — longitud: <output id="sizeYOut">2</output> unidades</span><input type="range" id="sizeY" min="40" max="150" step="5" value="60"></label>
+            </div>
+
             <div id="tileCanvas" class="manip-grid tile-grid"></div>
             <p class="lab-panel-foot">Expresión actual: <strong id="tileExpression">0</strong></p>
             <p class="tile-select-hint">Toca una ficha para seleccionarla; arrastra sobre la mesa para seleccionar varias (o usa Shift/Ctrl + clic) y muévelas juntas. Doble clic en una ficha la gira. Teclas: R gira, Supr quita. Las fichas x, y y xy se pueden girar.</p>
@@ -2286,6 +2299,15 @@ function initAlgebraTiles() {
     1: { w: 30, h: 30, posColor: '#F28C1B', label: '1' },
   };
   const NEG_COLOR = '#CD0E66';
+  const UNIT = 30;
+  let sizeX = 90, sizeY = 60;
+  function setSizes() {
+    TILE_SPECS.x2.w = sizeX; TILE_SPECS.x2.h = sizeX;
+    TILE_SPECS.xy.w = sizeX; TILE_SPECS.xy.h = sizeY;
+    TILE_SPECS.y2.w = sizeY; TILE_SPECS.y2.h = sizeY;
+    TILE_SPECS.x.w = sizeX; TILE_SPECS.x.h = UNIT;
+    TILE_SPECS.y.w = sizeY; TILE_SPECS.y.h = UNIT;
+  }
   const TILE_ORDER = ['x2', 'xy', 'y2', 'x', 'y', '1'];
   const TILE_LANE_Y = { x2: 14, xy: 124, y2: 194, x: 264, y: 304, 1: 344 };
 
@@ -2514,6 +2536,76 @@ function initAlgebraTiles() {
     const spec = TILE_SPECS[t.type];
     t.el.style.width = `${t.rot ? spec.h : spec.w}px`;
     t.el.style.height = `${t.rot ? spec.w : spec.h}px`;
+    t.el.style.fontSize = Math.min(spec.w, spec.h) <= 30 ? '15px' : '22px';
+  }
+
+  // escala todas las fichas al cambiar la longitud de x o de y; las fichas
+  // que estaban pegadas siguen pegadas (cada una se corre lo que se
+  // agrandaron las fichas que tiene a su izquierda / encima)
+  function rescale(newX, newY) {
+    const old = tiles.map((t) => ({
+      t,
+      l: parseFloat(t.el.style.left), tp: parseFloat(t.el.style.top),
+      w: parseFloat(t.el.style.width), h: parseFloat(t.el.style.height),
+    }));
+    sizeX = newX; sizeY = newY;
+    setSizes();
+    tiles.forEach(applyDims);
+    old.forEach((o) => { o.nw = parseFloat(o.t.el.style.width); o.nh = parseFloat(o.t.el.style.height); });
+    const TOL = 3;
+    const shiftOf = (axis) => {
+      const pos = axis === 'x' ? 'l' : 'tp', len = axis === 'x' ? 'w' : 'h', nlen = axis === 'x' ? 'nw' : 'nh';
+      const opos = axis === 'x' ? 'tp' : 'l', olen = axis === 'x' ? 'h' : 'w';
+      const order = old.slice().sort((a, b) => a[pos] - b[pos]);
+      const touching = (p, o) => Math.abs(p[pos] - o[pos]) < TOL &&
+        (Math.abs(p[opos] + p[olen] - o[opos]) < TOL || Math.abs(o[opos] + o[olen] - p[opos]) < TOL);
+      let shift = new Map();
+      for (let iter = 0; iter < 6; iter++) {
+        const next = new Map();
+        order.forEach((o, i) => {
+          const cands = [];
+          for (let j = 0; j < i; j++) {
+            const p = order[j];
+            const before = p[pos] + p[len] <= o[pos] + TOL;
+            const overlap = Math.min(p[opos] + p[olen], o[opos] + o[olen]) - Math.max(p[opos], o[opos]) > TOL;
+            if (before && overlap && shift.has(p)) cands.push(shift.get(p) + (p[nlen] - p[len]));
+          }
+          order.forEach((q) => { if (q !== o && shift.has(q) && touching(q, o)) cands.push(shift.get(q)); });
+          if (cands.length) next.set(o, Math.max(...cands));
+        });
+        // las fichas sin ninguna ficha delante parten de 0
+        order.forEach((o) => {
+          if (next.has(o)) return;
+          const hasBefore = order.some((p) => p !== o && p[pos] + p[len] <= o[pos] + TOL &&
+            Math.min(p[opos] + p[olen], o[opos] + o[olen]) - Math.max(p[opos], o[opos]) > TOL);
+          if (!hasBefore) next.set(o, 0);
+        });
+        shift = next;
+      }
+      order.forEach((o) => { if (!shift.has(o)) shift.set(o, 0); });
+      return shift;
+    };
+    const sx = shiftOf('x'), sy = shiftOf('y');
+    let bottom = 0;
+    old.forEach((o) => {
+      o.t.el.style.left = `${o.l + sx.get(o)}px`;
+      o.t.el.style.top = `${o.tp + sy.get(o)}px`;
+      bottom = Math.max(bottom, o.tp + sy.get(o) + o.nh);
+    });
+    canvas.style.minHeight = `${Math.max(460, bottom + 20)}px`;
+  }
+  const sizeXEl = document.getElementById('sizeX');
+  const sizeYEl = document.getElementById('sizeY');
+  const fmtUnits = (v) => String(Math.round((v / UNIT) * 10) / 10).replace('.', ',');
+  function onSizeInput() {
+    const nx = parseInt(sizeXEl.value, 10), ny = parseInt(sizeYEl.value, 10);
+    document.getElementById('sizeXOut').textContent = fmtUnits(nx);
+    document.getElementById('sizeYOut').textContent = fmtUnits(ny);
+    rescale(nx, ny);
+  }
+  if (sizeXEl && sizeYEl) {
+    sizeXEl.addEventListener('input', onSizeInput);
+    sizeYEl.addEventListener('input', onSizeInput);
   }
 
   // gira 90° una ficha rectangular (x, y, xy) manteniendo su centro
