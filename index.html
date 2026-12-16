@@ -484,7 +484,22 @@ body.nav-open { overflow: hidden; }
 .hero-stat { width: 128px; top: 58%; right: 3%; }
 
 @media (max-width: 760px) {
-  .hero-shape-a, .hero-shape-b, .hero-shape-c, .hero-shape-d, .hero-shape-e, .hero-stat { display: none; }
+  .hero-shape-a, .hero-shape-b, .hero-shape-c, .hero-shape-e { display: none; }
+  /* en móvil se conservan dos animaciones, fuera del texto: la onda arriba y la
+     estadística debajo de los botones (en el flujo, sin parallax, para no solapar el título) */
+  .hero-shape-d, .hero-stat {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+    align-self: center;
+    flex-shrink: 0;
+  }
+  .hero-shape-d { order: -1; width: 150px; height: auto; margin: 0 0 18px; }
+  .hero-inner { order: 0; width: 100%; }
+  .hero-stat { order: 1; width: 112px; margin-top: 34px; }
+  .scroll-cue { order: 2; }
+  .hero-stat-card { padding: 10px 10px 8px; box-shadow: 4px 4px 0 0 var(--ink); }
+  .hero-stat-canvas { height: 56px; }
 }
 
 /* --- figuras "formándose": el trazo se dibuja y se retira en bucle --- */
@@ -1612,7 +1627,6 @@ body.nav-open { overflow: hidden; }
   <div class="hero-shape hero-stat parallax-layer" data-speed="0.22" aria-hidden="true">
     <div class="hero-stat-card">
       <canvas id="statCanvas" class="hero-stat-canvas" aria-label="Animación: población de figuras que se agrupa en un diagrama de barras"></canvas>
-      <span class="hero-stat-label">Saber 11</span>
     </div>
   </div>
 
@@ -1680,7 +1694,7 @@ body.nav-open { overflow: hidden; }
     <div class="video-grid">
       <div class="video-card reveal reveal--up">
         <div class="video-media">
-          <span class="video-tag">0:42 · con audio</span>
+          <span class="video-tag">0:42</span>
           <video class="auto-video" data-src="assets/video/volumen-piramide.mp4" muted loop playsinline aria-label="Animación: volumen de la pirámide"></video>
           <button type="button" class="video-mute-btn" aria-pressed="false" aria-label="Activar sonido">
             <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1703,7 +1717,7 @@ body.nav-open { overflow: hidden; }
 
       <div class="video-card reveal reveal--up" style="--d:1">
         <div class="video-media">
-          <span class="video-tag">0:34 · con audio</span>
+          <span class="video-tag">0:34</span>
           <video class="auto-video" data-src="assets/video/derivada.mp4" muted loop playsinline aria-label="Animación: la derivada paso a paso"></video>
           <button type="button" class="video-mute-btn" aria-pressed="false" aria-label="Activar sonido">
             <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
