@@ -1242,7 +1242,7 @@ body.nav-open { overflow: hidden; }
 .plan-price { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0 0 6px; }
 .plan-amount { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.4rem, 5vw, 3rem); line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
 .plan-cur { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-soft); }
-.plan-meta { margin: 0 0 28px; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; flex: 1; }
+.plan-meta { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; flex: 1; }
 .plan-card--featured .plan-meta { color: #C2410C; font-weight: 600; }
 .plan-cta { width: 100%; }
 .plans-includes { margin-top: 56px; border: 1px solid var(--hairline); border-radius: 20px; background: #fff; padding: 30px 28px 34px; box-shadow: 0 24px 48px -18px rgba(37, 99, 235, 0.2), 0 10px 22px -10px rgba(15, 23, 42, 0.1); }
@@ -1295,6 +1295,7 @@ body.nav-open { overflow: hidden; }
 .plan-addon-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; flex: none; }
 .plan-addon-plus { font-family: var(--font-display); font-size: 1.8rem; color: var(--violet); font-weight: 600; }
 .plan-addon-note { flex-basis: 100%; color: var(--ink-soft); font-size: 0.88rem; }
+.plans-note { margin: 28px 0 0; text-align: center; color: var(--ink-soft); font-size: 0.92rem; }
 .facts { padding: 40px 0 0; }
 .facts-grid {
   display: grid;
@@ -2162,7 +2163,6 @@ body.nav-open { overflow: hidden; }
         <h3 class="plan-name">Sesión de 60 minutos</h3>
         <p class="plan-price"><span class="plan-amount">$70.000</span><span class="plan-cur">COP</span></p>
         <p class="plan-meta">1 sesión</p>
-        <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-ghost plan-cta">Solicitar esta sesión</a>
       </article>
 
       <article class="plan-card plan-card--violet reveal reveal--fade" style="--d:1">
@@ -2170,7 +2170,6 @@ body.nav-open { overflow: hidden; }
         <h3 class="plan-name">Sesión de 90 minutos</h3>
         <p class="plan-price"><span class="plan-amount">$90.000</span><span class="plan-cur">COP</span></p>
         <p class="plan-meta">1 sesión · más tiempo para profundizar</p>
-        <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-ghost plan-cta">Solicitar esta sesión</a>
       </article>
 
       <article class="plan-card plan-card--orange plan-card--featured reveal reveal--fade" style="--d:2">
@@ -2179,7 +2178,6 @@ body.nav-open { overflow: hidden; }
         <h3 class="plan-name">4 sesiones de una hora</h3>
         <p class="plan-price"><span class="plan-amount">$200.000</span><span class="plan-cur">COP</span></p>
         <p class="plan-meta">4 sesiones · 60 minutos cada una</p>
-        <a href="https://forms.gle/o9JJSgPXJm7tK6156" target="_blank" rel="noopener" class="btn btn-orange plan-cta">Solicitar este plan</a>
       </article>
     </div>
 
@@ -2205,6 +2203,8 @@ body.nav-open { overflow: hidden; }
       </div>
       <div class="plan-addon-price"><span class="plan-addon-plus">+</span><span class="plan-amount">$25.000</span><span class="plan-cur">COP</span><span class="plan-addon-note">valor extra</span></div>
     </aside>
+
+    <p class="plans-note reveal reveal--fade">Al solicitar tu clase, eliges el plan en el formulario. Valores en pesos colombianos (COP); todas las sesiones son virtuales.</p>
 
   </div>
 </section>
